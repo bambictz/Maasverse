@@ -191,6 +191,12 @@ a.lnk,button.lnk{color:var(--accent);background:none;border:0;padding:0;font:inh
 .hero-w i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
 @media (max-width:700px){.hero{grid-template-columns:1fr;padding:20px 16px 16px}.hero-covers{height:170px;order:-1}.hero-cv{width:92px}.hc0{left:calc(50% - 125px)}.hc1{left:calc(50% - 46px)}.hc2{left:calc(50% + 33px)}}
 @media (prefers-reduced-motion:reduce){.hero-cv{transition:none}}
+/* illustrated atlas pictures (images/ folder in the repo) */
+.artmap{margin:0 auto 6px;display:grid;gap:6px;max-width:900px}
+.artmap a{display:block;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#14112c;box-shadow:0 8px 24px rgba(10,8,30,.18)}
+.artmap img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.artmap figcaption{font-size:.85rem;color:var(--muted)}
+.artmap[hidden]{display:none!important}
 /* illustrated map */
 .mapwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
 .mapwrap>*{min-width:0}
@@ -1259,6 +1265,9 @@ function mapBlock(focusWorld){
   <p class="note" style="margin-top:12px">Fan-made illustrated map, not to scale and not the official maps. The three worlds are separate; the dashed arcs show the crossings between them once you've read those books.</p>`}
 /* On narrow screens the map scrolls sideways: start it centred on the given places */
 function centreMap(wm,ids){if(!wm||!ids.length||wm.scrollWidth<=wm.clientWidth)return;const xs=ids.map(id=>MPL[id].x),mid=(Math.min(...xs)+Math.max(...xs))/2;wm.scrollLeft=Math.max(0,mid/900*wm.scrollWidth-wm.clientWidth/2)}
+const ATLAS={all:["maasverse-atlas","The Maasverse master atlas: Erilea, Prythian and Midgard"],tog:["erilea-map","Illustrated map of Erilea"],acotar:["prythian-map","Illustrated map of the faerie lands of Prythian"],cc:["midgard-map","Illustrated map of Midgard"]};
+const atlasFig=k=>{const [f,alt]=ATLAS[k];return `<figure class="artmap"><a href="images/${f}.jpg" target="_blank" rel="noopener" aria-label="Open the ${esc(alt.toLowerCase())} full size"><img class="atlas-img" src="images/${f}.jpg" alt="${esc(alt)}" width="1536" height="1024" loading="lazy" decoding="async"></a><figcaption>Fan-made illustrated map. Tap to open it full size.</figcaption></figure>`};
+document.addEventListener("error",e=>{const t=e.target;if(t.classList?.contains("atlas-img")){const f=t.closest(".artmap");if(f)f.hidden=true}},true);
 let placeSel=null;
 function selectPlace(id){placeSel=id;document.querySelectorAll("[data-pl]").forEach(n=>n.classList.toggle("on",n.dataset.pl===id))}
 function bindMap(root){root.querySelectorAll("[data-pl]").forEach(n=>{const act=()=>{selectPlace(n.dataset.pl);const li=document.getElementById(n.dataset.pl);if(n.tagName!=="BUTTON"&&li)li.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
@@ -1675,25 +1684,26 @@ function renderWorld(){
  const eras=ERAS.filter(e=>inW(e.w)).map((e,i)=>`<div class="era" style="border-left-color:${SERCOL[e.w]}"><div class="when">${sw(e.w)}${esc(e.when)}</div><h3>${esc(e.t)}</h3>${sp(hideG(e.g),"era-"+i,`<p style="margin:2px 0 0;color:var(--muted)">${esc(e.d)}</p>`,"div")}</div>`).join("");
  const tl=TIMELINE.map((x,i)=>[x,i]).filter(([x])=>inW(x[0])).map(([[w,when,t,d,g,bk],i])=>{const hid=bk?hideStart(bk):hideG(g);const yr=bk?` <span class="pill p-dead" style="margin-left:4px">Read ${ord(BIDX[bk]+1)} · ${BK[bk].year}</span>`:"";return`<li id="tl-${i}" class="${bk?"bk":""}" style="--wc:${SERCOL[w]}"><div class="when">${sw(w)}${esc(when)}</div>${sp(hid,"tl-"+i,`<b>${bk?`<button class="lnk" data-go="book:${bk}" style="font-weight:700;text-decoration:none">${esc(t)}</button>`:esc(t)}${yr}</b><p>${esc(d)}</p>`,"div")}</li>`}).join("");
  const coming=COMING.filter(([w])=>inW(w)).map(([w,when,t,d])=>`<li class="bk" style="--wc:${SERCOL[w]};opacity:.8"><div class="when">${sw(w)}${esc(when)}</div><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join("");
- const jumps=[["map-h","Map"],one&&["realms-h",REALMHEAD[one][0]],["eras-h","Eras"],["tl-h","Timeline"]].filter(Boolean).map(([id,l])=>`<button class="lnk" data-jump="${id}">${esc(l)}</button>`).join(" · ");
+ const jumps=[["atlas-h","Atlas"],["map-h","Map"],one&&["realms-h",REALMHEAD[one][0]],["eras-h","Eras"],["tl-h","Timeline"]].filter(Boolean).map(([id,l])=>`<button class="lnk" data-jump="${id}">${esc(l)}</button>`).join(" · ");
  let top;
  if(one){
   top=`<p class="links" style="margin:0 0 10px"><button class="lnk" data-ww="all">← All three worlds</button></p>
   <div class="grid wide" id="worlds-h">${worldCard(W1,true)}</div>
-  <h3 class="sec-h" id="map-h">Map of ${esc(W1.name)}</h3>${mapBlock(one)}
+  <h3 class="sec-h" id="atlas-h">The map of ${esc(W1.name)}</h3>${atlasFig(one)}
+  <h3 class="sec-h" id="map-h">Explore ${esc(W1.name)}</h3>${mapBlock(one)}
   <h3 class="sec-h" id="realms-h">${esc(REALMHEAD[one][0])}</h3>
   <p class="lede">${esc(REALMHEAD[one][1])}</p>
   ${one==="acotar"?prythianMap():""}
   <div class="controls"><input type="search" id="kq" placeholder="Search places, positions, people…" value="${esc(courtQ)}" aria-label="Search ${esc(REALMHEAD[one][0])}"><span class="count" id="kcount"></span></div>
   <div id="klist"></div>`;
  } else {
-  top=`<h3 class="sec-h" id="map-h" style="margin-top:0">The Maasverse map</h3>${mapBlock(null)}<h3 class="sec-h" id="worlds-h">The three worlds</h3><p class="lede">Open a world to see its ${"kingdoms, courts and cities"}, who rules them, and how the war reaches each one.</p><div class="grid wide">${WORLDS.map(t=>worldCard(t,false)).join("")}</div>`;
+  top=`<h3 class="sec-h" id="atlas-h" style="margin-top:0">The Maasverse atlas</h3>${atlasFig("all")}<h3 class="sec-h" id="map-h">Explore the map</h3>${mapBlock(null)}<h3 class="sec-h" id="worlds-h">The three worlds</h3><p class="lede">Open a world to see its ${"kingdoms, courts and cities"}, who rules them, and how the war reaches each one.</p><div class="grid wide">${WORLDS.map(t=>worldCard(t,false)).join("")}</div>`;
  }
  v.innerHTML=`<p class="eyebrow">Where and when</p><h2>${one?esc(W1.name):"Worlds &amp; Timeline"}</h2>
  <p class="lede">${one?`The world of ${esc(W1.hub)}: its ${esc(REALMHEAD[one][0].split(" of ")[0].toLowerCase())}, its eras and its timeline.`:"The three worlds, the great eras of each world's history, and one timeline that braids all three series together in story order."}</p>
  <div class="controls" role="group" aria-label="Choose a world">${wChips(worldW,"ww",[["x","Crossovers"]])}</div>
  <p class="subnav">Jump to: ${jumps}</p>
- ${worldW==="x"?`<h3 class="sec-h" id="map-h" style="margin-top:0">The Maasverse map</h3>${mapBlock(null)}`:top}
+ ${worldW==="x"?`<h3 class="sec-h" id="atlas-h" style="margin-top:0">The Maasverse atlas</h3>${atlasFig("all")}<h3 class="sec-h" id="map-h">Explore the map</h3>${mapBlock(null)}`:top}
  <h3 class="sec-h" id="eras-h">The eras</h3><div class="eras">${eras}</div>
  <h3 class="sec-h" id="tl-h">Timeline</h3>
  <p class="note">In story order, oldest first. Filled dots are books. Each world keeps its own calendar, so they're lined up using the crossovers between the series.</p>
