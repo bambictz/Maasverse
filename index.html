@@ -303,6 +303,11 @@ ol.tl p{margin:2px 0 0;color:var(--muted);font-size:.95rem;max-width:72ch}
  .world-solo .card-map{margin:-16px 0 0 -16px;border-radius:calc(var(--r) - 1px) 0 var(--r) 0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);align-self:start;position:sticky;top:190px}
  .world-solo .wc-body{padding:6px 0 4px}
 }
+.seg{display:inline-flex;gap:4px;padding:4px;margin:6px 0 16px;background:var(--line);border-radius:999px;max-width:100%}
+.seg button{font:inherit;font-weight:600;font-size:.95rem;border:0;border-radius:999px;padding:9px 18px;min-height:40px;background:none;color:var(--muted);cursor:pointer;white-space:nowrap}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:420px){.seg{display:flex}.seg button{flex:1;padding:9px 10px;font-size:.9rem}}
 .drag-hint{display:none;margin:0 0 8px;font-size:.82rem;color:var(--muted)}
 @media (max-width:700px){.drag-hint{display:block}}
 @media (pointer:coarse){a.lnk,button.lnk{padding-block:6px;margin-block:-6px}.atlas{min-height:36px;min-width:36px;justify-content:center}}
@@ -1558,12 +1563,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!
 function go(ref){const i=ref.indexOf(":"),k=ref.slice(0,i),id=ref.slice(i+1);
  if(k==="char"){Object.assign(charState,{q:"",role:"all",w:"all",bk:"all"});show("characters",()=>flash(document.getElementById("c-"+id)))}
  else if(k==="book"){bookSer="all";show("books",()=>flash(document.getElementById("b-"+id)))}
- else if(k==="world"){const ws=id.replace("world-","");worldW=["tog","acotar","cc"].includes(ws)?ws:(id.startsWith("tl-")?"all":worldW);show("world",()=>flash(document.getElementById(id)))}
+ else if(k==="world"){const ws=id.replace("world-","");worldW=["tog","acotar","cc"].includes(ws)?ws:(id.startsWith("tl-")?"all":worldW);worldView=id.startsWith("tl-")||id==="eras-h"?"time":"worlds";show("world",()=>flash(document.getElementById(id)))}
  else if(k==="recap"){recapBook=id;recapW="all";show("recaps")}
  else if(k==="fam"){famFocus=id;show("family")}
  else if(k==="map"){mapFocus=id;mapState.w="all";show("map")}
- else if(k==="court"){worldW=realmWorld(id)||"acotar";courtQ="";show("world",()=>flash(document.getElementById("ct-"+id)))}
- else if(k==="place"){const w=MPL[id]?.w;worldW=w||"all";show("world",()=>{selectPlace(id);flash(document.getElementById(id))})}
+ else if(k==="court"){worldW=realmWorld(id)||"acotar";courtQ="";worldView="worlds";show("world",()=>flash(document.getElementById("ct-"+id)))}
+ else if(k==="place"){const w=MPL[id]?.w;worldW=w||"all";worldView="worlds";show("world",()=>{selectPlace(id);flash(document.getElementById(id))})}
  else if(k==="xo"){mapState.w="all";mapState.st="all";show("map",()=>flash(document.getElementById(id)))}}
 
 /* ============ BOOK GUIDE ============ */
@@ -1718,7 +1723,7 @@ function renderChars(){
 }
 
 /* ============ WORLDS, COURTS & TIMELINE ============ */
-let worldW=store.get("maasWorldW","all"),courtQ="";
+let worldW=store.get("maasWorldW","all"),courtQ="",worldView=store.get("maasWorldView","worlds");
 function orbs(){
  const N={tog:{x:130,y:110,l:"ERILEA"},acotar:{x:470,y:110,l:"PRYTHIAN"},cc:{x:300,y:290,l:"MIDGARD"}};
  const pair=(a,b)=>XOVER.filter(x=>(x.a===a&&x.b===b)||(x.a===b&&x.b===a));
@@ -1772,14 +1777,14 @@ function worldCard(t,open){
   ${open?`<span class="lbl" style="margin-top:12px">Places to know</span><ul class="lm">${lm}</ul><div class="books">Books: ${series}</div>`
    :`<div class="bk-actions"><button class="buybtn" data-open="${t.s}">Open ${esc(t.name)} · ${n} ${noun}</button></div>`}</div></article>`}
 function renderWorld(){
- const v=$("#view");store.set("maasWorldW",worldW);
+ const v=$("#view");store.set("maasWorldW",worldW);if(worldView!=="time")worldView="worlds";store.set("maasWorldView",worldView);const T=worldView==="time";
  const one=["tog","acotar","cc"].includes(worldW)?worldW:null;
  const inW=w=>worldW==="all"||worldW===w||(worldW==="x"&&w==="x");
  const W1=one&&WORLDS.find(t=>t.s===one);
  const eras=ERAS.filter(e=>inW(e.w)).map((e,i)=>`<div class="era" style="border-left-color:${SERCOL[e.w]}"><div class="when">${sw(e.w)}${esc(e.when)}</div><h3>${esc(e.t)}</h3>${sp(hideG(e.g),"era-"+i,`<p style="margin:2px 0 0;color:var(--muted)">${esc(e.d)}</p>`,"div")}</div>`).join("");
  const tl=TIMELINE.map((x,i)=>[x,i]).filter(([x])=>inW(x[0])).map(([[w,when,t,d,g,bk],i])=>{const hid=bk?hideStart(bk):hideG(g);const yr=bk?` <span class="pill p-dead" style="margin-left:4px">Read ${ord(BIDX[bk]+1)} · ${BK[bk].year}</span>`:"";return`<li id="tl-${i}" class="${bk?"bk":""}" style="--wc:${SERCOL[w]}"><div class="when">${sw(w)}${esc(when)}</div>${sp(hid,"tl-"+i,`<b>${bk?`<button class="lnk" data-go="book:${bk}" style="font-weight:700;text-decoration:none">${esc(t)}</button>`:esc(t)}${yr}</b><p>${esc(d)}</p>`,"div")}</li>`}).join("");
  const coming=COMING.filter(([w])=>inW(w)).map(([w,when,t,d])=>`<li class="bk" style="--wc:${SERCOL[w]};opacity:.8"><div class="when">${sw(w)}${esc(when)}</div><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join("");
- const jumps=[!one&&["atlas-h","Atlas"],["map-h","Map"],one&&["realms-h",REALMHEAD[one][0]],["eras-h","Eras"],["tl-h","Timeline"]].filter(Boolean).map(([id,l])=>`<button class="lnk" data-jump="${id}">${esc(l)}</button>`).join(" · ");
+ const jumps=(T?[["eras-h","Eras"],["tl-h","Timeline"],coming&&["soon-h","Still to come"]]:[!one&&worldW!=="x"&&["atlas-h","Atlas"],["map-h","Map"],one&&["realms-h",REALMHEAD[one][0]],!one&&worldW!=="x"&&["worlds-h","The three worlds"]]).filter(Boolean).map(([id,l])=>`<button class="lnk" data-jump="${id}">${esc(l)}</button>`).join(" · ");
  let top;
  if(one){
   top=`<p class="links" style="margin:0 0 10px"><button class="lnk" data-ww="all">← All three worlds</button></p>
@@ -1795,20 +1800,22 @@ function renderWorld(){
  }
  v.innerHTML=`<p class="eyebrow">Where and when</p><h2>${one?esc(W1.name):"Worlds &amp; Timeline"}</h2>
  <p class="lede">${one?`The world of ${esc(W1.hub)}: its ${esc(REALMHEAD[one][0].split(" of ")[0].toLowerCase())}, its eras and its timeline.`:"The three worlds, the great eras of each world's history, and one timeline that braids all three series together in story order."}</p>
+ <div class="seg" role="tablist" aria-label="Choose a view">${[["worlds",one?"World & map":"Worlds & map"],["time","Eras & timeline"]].map(([k,l])=>`<button role="tab" aria-selected="${worldView===k}" data-wv="${k}">${l}</button>`).join("")}</div>
  <div class="controls" role="group" aria-label="Choose a world">${wChips(worldW,"ww",[["x","Crossovers"]])}</div>
  <p class="subnav">Jump to: ${jumps}</p>
- ${worldW==="x"?`<h3 class="sec-h" id="atlas-h" style="margin-top:0">The Maasverse atlas</h3>${atlasFig("all")}<h3 class="sec-h" id="map-h">Explore the map</h3>${mapBlock(null)}`:top}
- <h3 class="sec-h" id="eras-h">The eras</h3><div class="eras">${eras}</div>
+ ${T?`<h3 class="sec-h" id="eras-h" style="margin-top:0">The eras</h3><div class="eras">${eras||'<p class="empty">No eras in this filter.</p>'}</div>
  <h3 class="sec-h" id="tl-h">Timeline</h3>
  <p class="note">In story order, oldest first. Filled dots are books. Each world keeps its own calendar, so they're lined up using the crossovers between the series.</p>
  <ol class="tl">${tl}</ol>
- ${coming?`<h3 class="sec-h">Still to come</h3><ol class="tl">${coming}</ol>`:""}`;
+ ${coming?`<h3 class="sec-h" id="soon-h">Still to come</h3><ol class="tl">${coming}</ol>`:""}`
+ :worldW==="x"?`<h3 class="sec-h" id="atlas-h" style="margin-top:0">The Maasverse atlas</h3>${atlasFig("all")}<h3 class="sec-h" id="map-h">Explore the map</h3>${mapBlock(null)}`:top}`;
+ v.querySelectorAll("[data-wv]").forEach(b=>b.addEventListener("click",()=>{if(worldView===b.dataset.wv)return;worldView=b.dataset.wv;renderWorld();const sg=v.querySelector(".seg");if(sg&&sg.getBoundingClientRect().top<0)sg.scrollIntoView({block:"start"})}));
  v.querySelectorAll("[data-ww]").forEach(b=>b.addEventListener("click",()=>{worldW=b.dataset.ww;courtQ="";renderWorld();window.scrollTo({top:0})}));
  bindMap(v);
- if(one)centreMap(v.querySelector(".imap"),MAPPLACES.filter(p=>p.w===one).map(p=>p.id));
+ if(one&&!T)centreMap(v.querySelector(".imap"),MAPPLACES.filter(p=>p.w===one).map(p=>p.id));
  v.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{worldW=b.dataset.open;courtQ="";renderWorld();window.scrollTo({top:0})}));
  v.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.jump)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})));
- if(one){
+ if(one&&!T){
   const draw=()=>{const q=courtQ.trim().toLowerCase();const all=REALMS[one];
    const list=all.filter(ct=>!q||[ct.name,ct.kind,ct.seat,ct.feat,ct.war,ct.pos.map(p=>p[0]+" "+(C[p[1]]?.name||OFF[p[1]]?.[0]||"")).join(" "),Object.keys(COURTOF).filter(id=>COURTOF[id]===ct.id).map(id=>C[id].name).join(" ")].join(" ").toLowerCase().includes(q));
    $("#kcount").textContent=`${list.length} of ${all.length}`;
