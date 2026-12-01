@@ -496,19 +496,19 @@ const CHARS=[
   twist:"Her true name is Aelin Ashryver Galathynius, lost heir to the throne of Terrasen, with wildfire magic in her blood.",twG:"COM",
   story:"She forges a new lock to seal the Wyrdgates at great personal cost, survives, and is crowned Queen of Terrasen with Rowan beside her.",stG:"KOA",conn:"Queen of Terrasen"},
  {id:"chaol",name:"Chaol Westfall",w:"tog",role:"lead",b:"TOG",aka:"Captain of the Royal Guard",
-  job:"Captain of the Guard, later Hand of the King",
+  job:"Captain of the Royal Guard",
   feat:"Honourable and rule-bound, forever torn between duty to the crown and the people he loves.",
   love:"Yrene Towers",loveG:"TOD",
   twist:"He's badly hurt in the fall of the glass castle and loses the use of his legs.",twG:"QOS",
   story:"In Antica, the healer Yrene restores him. They fall in love and marry.",stG:"TOD",conn:"Dorian's best friend"},
  {id:"dorian",name:"Dorian Havilliard",w:"tog",role:"lead",b:"TOG",aka:"Crown Prince of Adarlan",
-  job:"Crown prince, later King of Adarlan",
-  feat:"Charming, bookish and underestimated, with raw ice magic in a kingdom where magic is outlawed.",
+  job:"Crown Prince of Adarlan",
+  feat:"Charming, bookish and underestimated, in a kingdom where magic is outlawed.",
   love:"Manon Blackbeak",loveG:"KOA",
   twist:"After the execution of Sorscha, the woman he loves, his father enslaves him with a Valg collar.",twG:"HOF",
   story:"Freed by Aelin, he becomes king, and later steals into Morath with Manon to take a Wyrdkey.",stG:"KOA",conn:"Chaol's best friend"},
  {id:"nehemia",name:"Nehemia Ytger",w:"tog",role:"sup",b:"TOG",aka:"Light of Eyllwe",
-  job:"Princess of Eyllwe",feat:"Regal and clever, secretly working against the King of Adarlan.",
+  job:"Princess of Eyllwe",feat:"Regal and clever, and Celaena's friend at court.",
   twist:"She is murdered, and it turns out she arranged her own death to force Celaena into action.",twG:"COM",dead:"COM",conn:"Celaena's best friend"},
  {id:"elena",name:"Elena Havilliard",w:"tog",role:"sup",b:"TOG",aka:"The ghost in the tomb",
   job:"First Queen of Adarlan, long dead",feat:"A ghost who sets Celaena tasks and hands her the amulet called the Eye of Elena.",
@@ -555,7 +555,7 @@ const CHARS=[
 
  /* ---- Prythian ---- */
  {id:"feyre",name:"Feyre Archeron",w:"acotar",role:"lead",b:"ACOTAR",aka:"The huntress",
-  job:"Huntress, painter, later High Lady of the Night Court",
+  job:"Huntress and painter",
   feat:"Stubborn, practical and fiercely protective of her family. An artist who stopped painting to survive.",
   love:"Tamlin, then Rhysand",loveG:"ACOMAF",
   twist:"She dies Under the Mountain and is resurrected as High Fae, with a spark of power from each High Lord.",twG:"ACOTAR",
@@ -573,11 +573,11 @@ const CHARS=[
   love:"Elain, his mate",loveG:"ACOMAF",twist:"His real father is Helion, High Lord of the Day Court.",twG:"ACOWAR",
   story:"He returns to the Autumn Court as Tamlin's second, and discovers Elain with Azriel.",stG:"ACOSH",conn:"Elain's mate"},
  {id:"nesta",name:"Nesta Archeron",w:"acotar",role:"lead",b:"ACOTAR",aka:"The eldest sister",
-  job:"Valkyrie of the Night Court",feat:"Proud, cold and sharp-tongued, with a buried, ferocious loyalty to her sisters.",
+  job:"Feyre's eldest sister",feat:"Proud, cold and sharp-tongued, with a buried, ferocious loyalty to her sisters.",
   love:"Cassian",loveG:"ACOSF",twist:"Thrown into the Cauldron and Made High Fae, she took a piece of its power.",twG:"ACOMAF",
   story:"She kills the King of Hybern, trains the Valkyries and accepts Cassian as her mate. Later she gives Bryce the Mask, and pays for it.",stG:"ACOSF+HOFAS",conn:"Cassian's mate"},
  {id:"elain",name:"Elain Archeron",w:"acotar",role:"sup",b:"ACOTAR",aka:"The middle sister",
-  job:"Gardener and Seer",feat:"Gentle and beloved, with more steel than anyone gives her credit for.",
+  job:"Feyre's middle sister, who loves her garden",feat:"Gentle and beloved, with more steel than anyone gives her credit for.",
   love:"Lucien is her mate",loveG:"ACOMAF",twist:"Made High Fae with Nesta, she becomes a Seer.",twG:"ACOWAR",
   story:"She begins a secret affair with Azriel, then leaves for Vallahan with Mor.",stG:"ACOSH",conn:"Feyre's sister"},
  {id:"cassian",name:"Cassian",w:"acotar",role:"lead",b:"ACOMAF",aka:"Lord of Bloodshed",
@@ -673,7 +673,7 @@ const CHARS=[
 ];
 
 /* Pronunciation: common readings, not official guidance */
-const PRON={celaena:"seh-LAY-nuh (Aelin: AY-lin)",chaol:"KAY-ol",dorian:"DOR-ee-un",nehemia:"neh-HEM-ee-uh",arobynn:"AIR-oh-bin",yrene:"eye-REEN",manon:"MAN-on",aedion:"AY-dee-on",lysandra:"lih-SAN-druh",elide:"eh-LEE-day",lorcan:"LOR-kun",maeve:"MAYV",erawan:"AIR-uh-wahn",
+const PRON={celaena:"seh-LAY-nuh",chaol:"KAY-ol",dorian:"DOR-ee-un",nehemia:"neh-HEM-ee-uh",arobynn:"AIR-oh-bin",yrene:"eye-REEN",manon:"MAN-on",aedion:"AY-dee-on",lysandra:"lih-SAN-druh",elide:"eh-LEE-day",lorcan:"LOR-kun",maeve:"MAYV",erawan:"AIR-uh-wahn",
  feyre:"FAY-ruh",rhys:"REE-sand (Rhys: REES)",tamlin:"TAM-lin",lucien:"LOO-see-en",nesta:"NES-tuh",elain:"eh-LANE",cassian:"KASS-ee-un",azriel:"AZ-ree-el",mor:"MORE",amren:"AM-ren",amarantha:"am-uh-RAN-thuh",eris:"AIR-iss",helion:"HEE-lee-on",gwyn:"GWIN",koschei:"KOSH-ay",
  bryce:"BRISE",hunt:"HUNT ATH-uh-lar",danika:"DAN-ih-kuh",ruhn:"ROON",lidia:"LID-ee-uh SER-vos",ithan:"EYE-thun",tharion:"THAIR-ee-on",lehabah:"leh-HAH-bah",jesiba:"jeh-SEE-buh",aidas:"AY-dus",rigelus:"RYE-jel-us",theia:"THAY-uh"};
 
@@ -756,7 +756,7 @@ const WORLDS=[
 const COURTCOL={adarlan:"#7a2e2e",terrasen:"#2f6b4f",wendlyn:"#3f6f8f",eyllwe:"#b07a2a",south:"#c2643a",witches:"#4a4458",morath:"#2a2a33",lunathion:"#16857a",pangera:"#6b5a8f",avallen:"#5f8a7a",hel:"#7a2440",houses:"#9a7420",night:"#2c2457",spring:"#4f9a5a",summer:"#2b8db0",autumn:"#c4612a",winter:"#8fb7d6",day:"#d9a92e",dawn:"#e08aa0",hybern:"#6e2b2b",human:"#8b7b63",continent:"#5f6c8a",prison:"#3f3f46"};
 /* Office-holders who don't have a full character card */
 const OFF={nyx:["Nyx","ACOSF"],clotho:["Clotho","ACOSF"],keir:["Keir","ACOMAF"],devlon:["Lord Devlon","ACOMAF"],ladyautumn:["Lady of the Autumn Court","ACOWAR"],tarquin:["Tarquin","ACOMAF"],cresseida:["Cresseida","ACOMAF"],varian:["Varian","ACOMAF"],kallias:["Kallias","ACOWAR"],viviane:["Viviane","ACOWAR"],thesan:["Thesan","ACOWAR"],alis:["Alis","ACOTAR"],ianthe:["Ianthe","ACOMAF"],jurian:["Jurian","ACOMAF"],briallyn:["Queen Briallyn","ACOWAR"],vallahanking:["King of Vallahan","ACOSH"],vizier:["The Grand Vizier","ACOSH"],mistress:["Mistress of the Unseen","ACOSH"],bonecarver:["The Bone Carver","ACOMAF"],kingadarlan:["The King of Adarlan","TOG"],perrington:["Duke Perrington","TOG"],nesryn:["Nesryn Faliq","QOS"],khagan:["The Khagan","TOD"],rowanconsort:["Rowan Whitethorn","KOA"],riverqueen:["The River Queen","HOEAB"],cormac:["Prince Cormac","HOSAB"],ophion:["Ophion","HOSAB"]};
-const COURTOF={feyre:"night",rhys:"night",nesta:"night",elain:"night",cassian:"night",azriel:"night",mor:"night",amren:"night",gwyn:"night",emerie:"night",tamlin:"spring",lucien:"autumn",eris:"autumn",beron:"autumn",helion:"day",amarantha:"hybern",hybern:"hybern",vassa:"human",koschei:"continent",
+const COURTG={celaena:"COM",feyre:"ACOMAF",nesta:"ACOWAR",elain:"ACOWAR"}; const COURTOF={feyre:"night",rhys:"night",nesta:"night",elain:"night",cassian:"night",azriel:"night",mor:"night",amren:"night",gwyn:"night",emerie:"night",tamlin:"spring",lucien:"autumn",eris:"autumn",beron:"autumn",helion:"day",amarantha:"hybern",hybern:"hybern",vassa:"human",koschei:"continent",
  celaena:"terrasen",aedion:"terrasen",elide:"terrasen",chaol:"adarlan",dorian:"adarlan",arobynn:"adarlan",sam:"adarlan",lysandra:"adarlan",elena:"adarlan",nehemia:"eyllwe",yrene:"south",rowan:"wendlyn",lorcan:"wendlyn",maeve:"wendlyn",manon:"witches",erawan:"morath",
  bryce:"lunathion",hunt:"lunathion",danika:"lunathion",ruhn:"lunathion",ithan:"lunathion",tharion:"lunathion",lehabah:"lunathion",jesiba:"lunathion",sabine:"lunathion",micah:"lunathion",autumnking:"lunathion",lidia:"pangera",rigelus:"pangera",aidas:"hel",apollion:"hel",theia:"avallen"};
 /* Kingdoms of Erilea and realms of Midgard, in the same shape as the courts */
@@ -883,7 +883,7 @@ const ERAS=[
  {w:"acotar",when:"About 500 years ago",t:"The War, the Treaty & the Wall",d:"Humans and their Fae allies rise up. A Treaty splits the land: Fae in Prythian to the north, humans to the south, an invisible Wall between.",g:""},
  {w:"acotar",when:"About 50 years before ACOTAR",t:"Under the Mountain",d:"Amarantha curses the High Lords and rules Prythian from Under the Mountain for nearly fifty years.",g:""},
  {w:"tog",when:"About 10 years before ToG",t:"Adarlan's conquest",d:"Terrasen falls, magic vanishes across Erilea, and the King of Adarlan rules almost the whole continent.",g:""},
- {w:"tog",when:"ToG → KoA",t:"The war for Erilea",d:"An assassin becomes a queen, magic returns, and every kingdom unites against the Valg.",g:""},
+ {w:"tog",when:"ToG → KoA",t:"The war for Erilea",d:"An assassin's story grows into a war for the whole continent.",g:""},
  {w:"acotar",when:"ACOTAR → ACOWAR",t:"The Hybern War",d:"Amarantha falls, Hybern rises, the Wall comes down, and the courts unite to win the war.",g:"ACOMAF"},
  {w:"acotar",when:"ACOFAS → ACOSF",t:"Rebuilding",d:"Velaris heals, Nesta finds the Valkyries, and the Dread Trove and Koschei appear.",g:"ACOFAS"},
  {w:"cc",when:"HoEaB → HoFaS",t:"The rebellion",d:"A murder investigation in Lunathion grows into a fight against the Asteri themselves.",g:""},
@@ -918,7 +918,7 @@ const TIMELINE=[
  ["acotar","~3 months later","A Court of Mist and Fury","Feyre is pulled to the Night Court by her bargain with Rhys.","ACOMAF","ACOMAF"],
  ["acotar","Summer","Hybern's raid","Nesta and Elain are thrown into the Cauldron and Made. Feyre goes back to Spring as a spy.","ACOMAF"],
  ["acotar","Straight after","A Court of Wings and Ruin","Spring is dismantled, the courts unite, the Wall falls and Hybern is defeated.","ACOWAR","ACOWAR"],
- ["tog","After ACOWAR (by the cameo)","Kingdom of Ash","The Throne of Glass finale.","KOA","KOA"],
+ ["tog","After ACOWAR","Kingdom of Ash","The Throne of Glass finale.","KOA","KOA"],
  ["x","Kingdom of Ash","Aelin crosses between worlds","She glimpses other worlds, including a brief encounter with two Prythian figures who seem to be Rhys and Feyre, already mated.","KOA"],
  ["tog","End of Kingdom of Ash","The Wyrdgates are sealed","Aelin forges the lock and is crowned Queen of Terrasen.","KOA"],
  ["acotar","First Winter Solstice","A Court of Frost and Starlight","Velaris rebuilds; Nesta is falling apart.","ACOFAS","ACOFAS"],
@@ -1207,9 +1207,9 @@ function renderBooks(){
  <details class="orderbox" id="orderbox"${orderOpen?" open":""}><summary><span class="t">Reading order</span><span class="c"><span class="long">${bookSer==="all"?"All series, interleaved":esc(SERIES[bookSer].name)} · </span>${order.length} books</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol class="order">${order.join("")}</ol>${posterHTML()}</details>
  ${groups.map(s=>`<div class="group-h"><h3>${sw(s)}${esc(SERIES[s].name)}</h3><span>${esc(SERIES[s].world)}</span></div>
  <div class="grid wide">${BOOKLIST.filter(b=>b.s===s).map(b=>{const key="bk-"+b.c,i=BIDX[b.c];
-  const prem=b.plot2?`<p class="bk-plot">${esc(b.plot)}</p>${sp(hideG(b.plotG),key+"-p2",`<p class="bk-plot">${esc(b.plot2)}</p>`,"div")}`:`<p class="bk-plot">${esc(b.plot)}</p>`;
+  const prem=sp(hideStart(b.c),key+"-p1",b.plot2?`<p class="bk-plot">${esc(b.plot)}</p>${sp(hideG(b.plotG),key+"-p2",`<p class="bk-plot">${esc(b.plot2)}</p>`,"div")}`:`<p class="bk-plot">${esc(b.plot)}</p>`,"div");
   const head=`<div class="bk-head">${coverHTML(b)}<div><p class="eyebrow">Read ${ord(i+1)} · ${esc(SERIES[b.s].short)} ${b.n} · ${b.year}${b.fresh?' · <span class="pill p-good">New</span>':""}</p><h3>${esc(b.title)}</h3><p class="trope">${esc(b.trope)}</p></div></div>`;
-  const body=`${prem}${b.note?`<p class="bk-plot" style="color:var(--muted);font-style:italic">${esc(b.note)}</p>`:""}<span class="lbl" style="margin-top:10px">Main characters</span><div class="castlist">${b.cast.map(id=>sp(hideStart(C[id]?.b),key+"-c-"+id,charLink(id))).join("")}</div>`;
+  const body=`${prem}${b.note?`<p class="bk-plot" style="color:var(--muted);font-style:italic">${esc(b.note)}</p>`:""}<span class="lbl" style="margin-top:10px">Main characters</span><div class="castlist">${b.cast.map(id=>sp(hideStart(b.c)||hideStart(C[id]?.b),key+"-c-"+id,charLink(id))).join("")}</div>`;
   return `<article class="card" id="b-${b.c}">${head}${body}
   <div class="bk-actions"><a class="buybtn" href="${affUrl(b.title)}" target="_blank" rel="${affRel}">${CART}Buy the book</a><button class="buybtn ghost" data-go="recap:${b.c}">Recap</button></div></article>`}).join("")}
   ${UPCOMING.filter(u=>u.s===s).map(u=>`<article class="card" id="b-${u.c}" style="border-style:dashed"><div class="bk-head"><div class="spine" style="background:#7a7890"><span>${esc(u.c==="ACOFM"?"ACOFM":u.c==="ACO8"?"ACOTAR 8":"CC 4")}</span></div><div><p class="eyebrow">Coming · ${esc(u.date)}</p><h3>${esc(u.title)}</h3><p class="trope">${esc(u.sub)}</p></div></div>${sp(hideG(u.g),"bk-"+u.c,`<p class="bk-plot">${esc(u.note)}</p>`,"div")}${u.buy?`<div class="bk-actions"><a class="buybtn" href="${affUrl(u.title)}" target="_blank" rel="${affRel}">${CART}Pre-order</a></div>`:""}</article>`).join("")}</div>`).join("")}`;
@@ -1232,7 +1232,7 @@ function charCard(c){
  const inner=`<div class="card-top"><div><h3>${esc(c.name)}</h3><div class="aka">${esc(c.aka)}</div></div><div class="pills">${alignPill(c.role)}${c.dead!==undefined?sp(hideG(c.dead),key+"-dd",'<span class="pill p-dead">Deceased</span>'):""}</div></div>
  <dl class="kv">${PRON[c.id]?`<dt>Say it</dt><dd style="font-style:italic">${esc(PRON[c.id])}</dd>`:""}
  <dt>World</dt><dd>${sw(c.w)}<button class="lnk" data-go="world:world-${c.w}">${esc(WORLDNAME(c.w))}</button> · ${esc(SERIES[c.w].name)}</dd>
- ${COURTOF[c.id]?`<dt>${c.w==="acotar"?"Court":"From"}</dt><dd><span class="swatch" style="background:${COURTCOL[COURTOF[c.id]]}"></span><button class="lnk" data-go="court:${COURTOF[c.id]}">${esc(ALLREALMS.find(x=>x.id===COURTOF[c.id]).name)}</button></dd>`:""}
+ ${COURTOF[c.id]?`<dt>${c.w==="acotar"?"Court":"From"}</dt><dd>${sp(hideG(COURTG[c.id]),key+"-ct",`<span class="swatch" style="background:${COURTCOL[COURTOF[c.id]]}"></span><button class="lnk" data-go="court:${COURTOF[c.id]}">${esc(ALLREALMS.find(x=>x.id===COURTOF[c.id]).name)}</button>`)}</dd>`:""}
  <dt>Role</dt><dd>${esc(c.job)}</dd>
  <dt>About</dt><dd>${esc(c.feat)}</dd>
  ${c.love?`<dt>Love interest</dt><dd>${sp(hideG(c.loveG),key+"-lv",esc(c.love))}</dd>`:""}</dl>
@@ -1285,7 +1285,7 @@ function courtCard(ct){
  const inner=`<div class="card-top"><div class="court-h"><span class="court-dot" style="background:${COURTCOL[ct.id]}"></span><div><h3>${esc(ct.name)}</h3><div class="aka">${esc(ct.kind)} · ${sp(!!ct.seatB&&hideG(ct.seatB),key+"-s",esc(ct.seat))}</div></div></div></div>
  ${pos?`<span class="lbl" style="margin-top:8px">Positions</span><ul class="pos">${pos}</ul>`:""}
  <span class="lbl" style="margin-top:12px">Features</span><p style="margin:2px 0 0;font-size:.95rem">${sp(hideG(riskG(ct.feat,ct.featB)),key+"-f",esc(ct.feat))}</p>
- ${members.length?`<span class="lbl" style="margin-top:12px">Who's from here</span><div class="castlist">${members.map(id=>sp(hideStart(C[id].b),key+"-m"+id,charLink(id))).join("")}</div>`:""}
+ ${members.length?`<span class="lbl" style="margin-top:12px">Who's from here</span><div class="castlist">${members.map(id=>sp(hideStart(C[id].b)||hideG(COURTG[id]),key+"-m"+id,charLink(id))).join("")}</div>`:""}
  <div class="war"><b class="lbl">${esc(ct.warL||REALMHEAD[w][2])}</b>${sp(hideG(riskG(ct.war,ct.warB)),key+"-w",esc(ct.war))}</div>`;
  return `<article class="card" id="${key}" style="border-top:4px solid ${COURTCOL[ct.id]}">${hideStart(ct.b)?sp(true,key,inner,"div"):inner}</article>`}
 function prythianMap(){
@@ -1337,7 +1337,7 @@ function renderWorld(){
  ${worldW==="x"?orbs():top}
  <h3 class="sec-h" id="eras-h">The eras</h3><div class="eras">${eras}</div>
  <h3 class="sec-h" id="tl-h">Timeline</h3>
- <p class="note">In story order, oldest first. Filled dots are books. Each world keeps its own calendar, so they're lined up using the crossovers: Kingdom of Ash comes after ACOWAR, Bryce reaches Prythian a few months after ACOSF, and ACOSH starts four weeks after that.</p>
+ <p class="note">In story order, oldest first. Filled dots are books. Each world keeps its own calendar, so they're lined up using the crossovers between the series.</p>
  <ol class="tl">${tl}</ol>
  ${coming?`<h3 class="sec-h">Still to come</h3><ol class="tl">${coming}</ol>`:""}`;
  v.querySelectorAll("[data-ww]").forEach(b=>b.addEventListener("click",()=>{worldW=b.dataset.ww;courtQ="";renderWorld();window.scrollTo({top:0})}));
