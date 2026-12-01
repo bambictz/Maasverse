@@ -101,6 +101,18 @@ h3{font-family:var(--display);font-size:1.3rem;margin:0;letter-spacing:.01em;tex
 .grid.wide{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
 .group-h{display:flex;align-items:baseline;gap:10px;margin:26px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
 .group-h:first-child{margin-top:0}
+.serdrop{margin:0 0 10px}
+.serdrop>summary{list-style:none;cursor:pointer;align-items:center;margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:border-color .2s}
+.serdrop>summary::-webkit-details-marker{display:none}
+.serdrop>summary:hover{border-color:var(--accent)}
+.serdrop>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.serdrop>summary h3{margin:0}
+.serdrop>summary .cnt{margin-left:auto;white-space:nowrap}
+.serdrop>summary .chev{width:18px;height:18px;flex-shrink:0;color:var(--muted);transition:transform .2s}
+.serdrop[open]>summary{margin-bottom:12px}
+.serdrop[open]>summary .chev{transform:rotate(180deg)}
+.serdrop>summary>span:not(.cnt){font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+@media (max-width:520px){.serdrop>summary>span:not(.cnt){display:none}}
 .group-h span{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0;scroll-margin-top:180px;transition:box-shadow .3s}
 .card.flash{box-shadow:0 0 0 3px var(--accent)}
@@ -1476,7 +1488,10 @@ let lastW=innerWidth;
 addEventListener("resize",()=>{clearTimeout(window._rz);window._rz=setTimeout(()=>{if(Math.abs(innerWidth-lastW)<40)return;lastW=innerWidth;if(current==="family")renderFamily();if(current==="map")renderMap()},250)});
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)show(b.dataset.tab)});
 function show(t,after){current=t;store.set("maasTab",t);renderTabs();({books:renderBooks,characters:renderChars,world:renderWorld,recaps:renderRecaps,family:renderFamily,map:renderMap})[t]();window.scrollTo({top:0});if(after)requestAnimationFrame(after)}
-function flash(el){if(!el)return;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2200)}
+const SEROPEN=store.get("maasSerOpen",{});
+const serDrop=(key,head,count,body,force)=>`<details class="serdrop" data-sk="${key}"${force||SEROPEN[key]?" open":""}><summary class="group-h">${head}<span class="cnt">${count}</span>${'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'}</summary>${body}</details>`;
+function bindSerDrops(root,force){root.querySelectorAll("details.serdrop").forEach(d=>d.addEventListener("toggle",()=>{if(force)return;SEROPEN[d.dataset.sk]=d.open;store.set("maasSerOpen",SEROPEN);if(d.open)d.querySelectorAll("img.cover").forEach(i=>{if(i.complete&&i.naturalWidth<10&&i.currentSrc)noCover(i)})}))}
+function flash(el){if(!el)return;let d=el.closest("details:not([open])");while(d){d.open=true;d=d.parentElement?.closest("details:not([open])")}el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),2200)}
 
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;go(b.dataset.go)});
 function go(ref){const i=ref.indexOf(":"),k=ref.slice(0,i),id=ref.slice(i+1);
@@ -1578,15 +1593,16 @@ function renderBooks(){
  ${news}
  <p class="note"><b>Only read ACOTAR?</b> You're fine to keep going, but read all three Crescent City books before A Court of Splintered Harmony, and Throne of Glass before A Court of Forgotten Melody.</p>
  <div class="controls" role="group" aria-label="Filter by series">${serChips}</div>
- <details class="orderbox" id="orderbox"${orderOpen?" open":""}><summary><span class="t">Reading order</span><span class="c"><span class="long">${bookSer==="all"?"All series, interleaved":esc(SERIES[bookSer].name)} · </span>${order.length} books</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><ol class="order">${order.join("")}</ol>${posterHTML()}</details>
- ${groups.map(s=>`<div class="group-h"><h3>${sw(s)}${esc(SERIES[s].name)}</h3><span>${esc(SERIES[s].world)}</span></div>
+ <details class="orderbox" id="orderbox"${orderOpen?" open":""}><summary><span class="t">Reading order</span><span class="c"><span class="long">${bookSer==="all"?"All series, interleaved":esc(SERIES[bookSer].name)} · </span>${order.length} books · poster</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>${posterHTML()}</details>
+ ${groups.map(s=>serDrop("bk-"+s,`<h3>${sw(s)}${esc(SERIES[s].name)}</h3><span>${esc(SERIES[s].world)}</span>`,`${BOOKLIST.filter(b=>b.s===s).length+UPCOMING.filter(u=>u.s===s).length} books`,`
  <div class="grid wide">${BOOKLIST.filter(b=>b.s===s).map(b=>{const key="bk-"+b.c,i=BIDX[b.c];
   const prem=sp(hideStart(b.c),key+"-p1",b.plot2?`<p class="bk-plot">${esc(b.plot)}</p>${sp(hideG(b.plotG),key+"-p2",`<p class="bk-plot">${esc(b.plot2)}</p>`,"div")}`:`<p class="bk-plot">${esc(b.plot)}</p>`,"div");
   const head=`<div class="bk-head">${coverHTML(b)}<div><p class="eyebrow">Read ${ord(i+1)} · ${esc(SERIES[b.s].short)} ${b.n} · ${b.year}${b.fresh?' · <span class="pill p-good">New</span>':""}</p><h3>${esc(b.title)}</h3><p class="trope">${esc(b.trope)}</p></div></div>`;
   const body=`${prem}${b.note?`<p class="bk-plot" style="color:var(--muted);font-style:italic">${esc(b.note)}</p>`:""}<span class="lbl" style="margin-top:10px">Main characters</span><div class="castlist">${b.cast.map(id=>sp(hideStart(b.c)||hideStart(C[id]?.b),key+"-c-"+id,charLink(id))).join("")}</div>`;
   return `<article class="card" id="b-${b.c}">${head}${body}
   <div class="bk-actions"><a class="buybtn" href="${affUrl(b.title)}" target="_blank" rel="${affRel}">${CART}Buy the book</a><button class="buybtn ghost" data-go="recap:${b.c}">Recap</button></div></article>`}).join("")}
-  ${UPCOMING.filter(u=>u.s===s).map(u=>`<article class="card" id="b-${u.c}" style="border-style:dashed"><div class="bk-head"><div class="spine" style="background:#7a7890"><span>${esc(u.c==="ACOFM"?"ACOFM":u.c==="ACO8"?"ACOTAR 8":"CC 4")}</span></div><div><p class="eyebrow">Coming · ${esc(u.date)}</p><h3>${esc(u.title)}</h3><p class="trope">${esc(u.sub)}</p></div></div>${sp(hideG(u.g),"bk-"+u.c,`<p class="bk-plot">${esc(u.note)}</p>`,"div")}${u.buy?`<div class="bk-actions"><a class="buybtn" href="${affUrl(u.title)}" target="_blank" rel="${affRel}">${CART}Pre-order</a></div>`:""}</article>`).join("")}</div>`).join("")}`;
+  ${UPCOMING.filter(u=>u.s===s).map(u=>`<article class="card" id="b-${u.c}" style="border-style:dashed"><div class="bk-head"><div class="spine" style="background:#7a7890"><span>${esc(u.c==="ACOFM"?"ACOFM":u.c==="ACO8"?"ACOTAR 8":"CC 4")}</span></div><div><p class="eyebrow">Coming · ${esc(u.date)}</p><h3>${esc(u.title)}</h3><p class="trope">${esc(u.sub)}</p></div></div>${sp(hideG(u.g),"bk-"+u.c,`<p class="bk-plot">${esc(u.note)}</p>`,"div")}${u.buy?`<div class="bk-actions"><a class="buybtn" href="${affUrl(u.title)}" target="_blank" rel="${affRel}">${CART}Pre-order</a></div>`:""}</article>`).join("")}</div>`,groups.length===1)).join("")}`;
+ bindSerDrops(v,groups.length===1);
  v.querySelectorAll("[data-bs]").forEach(b=>b.addEventListener("click",()=>{bookSer=b.dataset.bs;renderBooks()}));
  $("#orderbox").addEventListener("toggle",e=>{store.set("maasOrderOpen",e.target.open);if(e.target.open)buildPoster()});
  if(orderOpen)buildPoster();
@@ -1629,8 +1645,10 @@ function renderChars(){
   const q=charState.q.trim().toLowerCase();
   const list=CHARS.filter(c=>(charState.w==="all"||c.w===charState.w||(charState.bk!=="all"&&APPEARS[c.id]?.has(charState.bk)))&&(charState.bk==="all"||APPEARS[c.id]?.has(charState.bk))&&(charState.role==="all"||c.role===charState.role)&&(!q||[c.name,c.aka,c.job,c.feat,hideG(c.loveG)?"":c.love,WORLDNAME(c.w)].join(" ").toLowerCase().includes(q)));
   $("#ccount").textContent=`${list.length} of ${CHARS.length}`;
+  const force=!!q||charState.bk!=="all"||new Set(list.map(c=>c.w)).size===1;
   if(!list.length){$("#clist").innerHTML=`<p class="empty">No one matches that.</p>`;return}
-  $("#clist").innerHTML=["tog","acotar","cc"].map(k=>{const xs=list.filter(c=>c.w===k);return xs.length?`<div class="group-h"><h3>${sw(k)}${esc(SERIES[k].world)} <span style="font-family:var(--body);font-size:.95rem;color:var(--muted)">· ${esc(SERIES[k].name)}</span></h3><span>${xs.length}</span></div><div class="grid">${xs.map(charCard).join("")}</div>`:""}).join("")};
+  $("#clist").innerHTML=["tog","acotar","cc"].map(k=>{const xs=list.filter(c=>c.w===k);return xs.length?serDrop("ch-"+k,`<h3>${sw(k)}${esc(SERIES[k].world)} <span style="font-family:var(--body);font-size:.95rem;color:var(--muted)">· ${esc(SERIES[k].name)}</span></h3>`,`${xs.length} ${xs.length===1?"character":"characters"}`,`<div class="grid">${xs.map(charCard).join("")}</div>`,force):""}).join("");
+  bindSerDrops($("#clist"),force)};
  draw();
  $("#cq").addEventListener("input",e=>{charState.q=e.target.value;draw()});
  $("#cb").addEventListener("change",e=>{charState.bk=e.target.value;draw()});
