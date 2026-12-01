@@ -197,6 +197,11 @@ a.lnk,button.lnk{color:var(--accent);background:none;border:0;padding:0;font:inh
 .artmap img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 .artmap figcaption{font-size:.85rem;color:var(--muted)}
 .artmap[hidden]{display:none!important}
+.card-map{display:block;margin:-16px -16px 14px;border-radius:calc(var(--r) - 1px) calc(var(--r) - 1px) 0 0;overflow:hidden;background:#14112c;border-bottom:1px solid var(--line)}
+.card-map img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;transition:transform .3s}
+.card-map:hover img,.card-map:focus-visible img{transform:scale(1.03)}
+.card-map[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.card-map img{transition:none}}
 /* illustrated map */
 .mapwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
 .mapwrap>*{min-width:0}
@@ -1267,7 +1272,7 @@ function mapBlock(focusWorld){
 function centreMap(wm,ids){if(!wm||!ids.length||wm.scrollWidth<=wm.clientWidth)return;const xs=ids.map(id=>MPL[id].x),mid=(Math.min(...xs)+Math.max(...xs))/2;wm.scrollLeft=Math.max(0,mid/900*wm.scrollWidth-wm.clientWidth/2)}
 const ATLAS={all:["maasverse-atlas","The Maasverse master atlas: Erilea, Prythian and Midgard"],tog:["erilea-map","Illustrated map of Erilea"],acotar:["prythian-map","Illustrated map of the faerie lands of Prythian"],cc:["midgard-map","Illustrated map of Midgard"]};
 const atlasFig=k=>{const [f,alt]=ATLAS[k];return `<figure class="artmap"><a href="images/${f}.jpg" target="_blank" rel="noopener" aria-label="Open the ${esc(alt.toLowerCase())} full size"><img class="atlas-img" src="images/${f}.jpg" alt="${esc(alt)}" width="1536" height="1024" loading="lazy" decoding="async"></a><figcaption>Fan-made illustrated map. Tap to open it full size.</figcaption></figure>`};
-document.addEventListener("error",e=>{const t=e.target;if(t.classList?.contains("atlas-img")){const f=t.closest(".artmap");if(f)f.hidden=true}},true);
+document.addEventListener("error",e=>{const t=e.target;if(t.classList?.contains("atlas-img")){const f=t.closest(".artmap,.card-map");if(f)f.hidden=true}},true);
 let placeSel=null;
 function selectPlace(id){placeSel=id;document.querySelectorAll("[data-pl]").forEach(n=>n.classList.toggle("on",n.dataset.pl===id))}
 function bindMap(root){root.querySelectorAll("[data-pl]").forEach(n=>{const act=()=>{selectPlace(n.dataset.pl);const li=document.getElementById(n.dataset.pl);if(n.tagName!=="BUTTON"&&li)li.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
@@ -1671,11 +1676,13 @@ function worldCard(t,open){
  const lm=t.places.map(([n,d,b],i)=>`<li>${sp(hideStart(b),t.id+"-p"+i,`<b>${esc(n)}</b> <span style="color:var(--muted)">${esc(d)}</span>`)}</li>`).join("");
  const kv=t.kv.map(([k,val,g],i)=>`<dt>${esc(k)}</dt><dd>${sp(hideG(g),t.id+"-kv"+i,esc(val))}</dd>`).join("");
  const series=BOOKLIST.filter(b=>b.s===t.s).map(b=>`<button class="lnk" data-go="book:${b.c}">${esc(b.abbr)}</button>`).join(" · ");
- const n=REALMS[t.s].length;
- return `<article class="card town" id="${t.id}" style="border-top:4px solid ${SERCOL[t.s]};--wc:${SERCOL[t.s]}"><p class="eyebrow">${esc(t.hub)}</p><h3>${esc(t.name)}</h3>
+ const n=REALMS[t.s].length,noun={tog:"kingdoms",acotar:"courts & lands",cc:"cities & realms"}[t.s];
+ const [mf,malt]=ATLAS[t.s];
+ const pic=`<a class="card-map" href="images/${mf}.jpg" target="_blank" rel="noopener" aria-label="Open the ${esc(malt.toLowerCase())} full size"><img class="atlas-img" src="images/${mf}.jpg" alt="${esc(malt)}" width="1536" height="1024" loading="lazy" decoding="async"></a>`;
+ return `<article class="card town" id="${t.id}" style="border-top:4px solid ${SERCOL[t.s]};--wc:${SERCOL[t.s]}">${pic}<p class="eyebrow">${esc(t.hub)}</p><h3>${esc(t.name)}</h3>
   <p style="margin:8px 0 0;font-size:.97rem">${esc(t.d)}</p><dl class="kv">${kv}</dl>
   ${open?`<span class="lbl" style="margin-top:12px">Places to know</span><ul class="lm">${lm}</ul><div class="books">Books: ${series}</div>`
-   :`<div class="bk-actions"><button class="buybtn" data-open="${t.s}">Open ${esc(t.name)} · ${n} ${esc(REALMHEAD[t.s][0].split(" ")[0].toLowerCase())}</button></div>`}</article>`}
+   :`<div class="bk-actions"><button class="buybtn" data-open="${t.s}">Open ${esc(t.name)} · ${n} ${noun}</button></div>`}</article>`}
 function renderWorld(){
  const v=$("#view");store.set("maasWorldW",worldW);
  const one=["tog","acotar","cc"].includes(worldW)?worldW:null;
@@ -1684,12 +1691,11 @@ function renderWorld(){
  const eras=ERAS.filter(e=>inW(e.w)).map((e,i)=>`<div class="era" style="border-left-color:${SERCOL[e.w]}"><div class="when">${sw(e.w)}${esc(e.when)}</div><h3>${esc(e.t)}</h3>${sp(hideG(e.g),"era-"+i,`<p style="margin:2px 0 0;color:var(--muted)">${esc(e.d)}</p>`,"div")}</div>`).join("");
  const tl=TIMELINE.map((x,i)=>[x,i]).filter(([x])=>inW(x[0])).map(([[w,when,t,d,g,bk],i])=>{const hid=bk?hideStart(bk):hideG(g);const yr=bk?` <span class="pill p-dead" style="margin-left:4px">Read ${ord(BIDX[bk]+1)} · ${BK[bk].year}</span>`:"";return`<li id="tl-${i}" class="${bk?"bk":""}" style="--wc:${SERCOL[w]}"><div class="when">${sw(w)}${esc(when)}</div>${sp(hid,"tl-"+i,`<b>${bk?`<button class="lnk" data-go="book:${bk}" style="font-weight:700;text-decoration:none">${esc(t)}</button>`:esc(t)}${yr}</b><p>${esc(d)}</p>`,"div")}</li>`}).join("");
  const coming=COMING.filter(([w])=>inW(w)).map(([w,when,t,d])=>`<li class="bk" style="--wc:${SERCOL[w]};opacity:.8"><div class="when">${sw(w)}${esc(when)}</div><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join("");
- const jumps=[["atlas-h","Atlas"],["map-h","Map"],one&&["realms-h",REALMHEAD[one][0]],["eras-h","Eras"],["tl-h","Timeline"]].filter(Boolean).map(([id,l])=>`<button class="lnk" data-jump="${id}">${esc(l)}</button>`).join(" · ");
+ const jumps=[!one&&["atlas-h","Atlas"],["map-h","Map"],one&&["realms-h",REALMHEAD[one][0]],["eras-h","Eras"],["tl-h","Timeline"]].filter(Boolean).map(([id,l])=>`<button class="lnk" data-jump="${id}">${esc(l)}</button>`).join(" · ");
  let top;
  if(one){
   top=`<p class="links" style="margin:0 0 10px"><button class="lnk" data-ww="all">← All three worlds</button></p>
   <div class="grid wide" id="worlds-h">${worldCard(W1,true)}</div>
-  <h3 class="sec-h" id="atlas-h">The map of ${esc(W1.name)}</h3>${atlasFig(one)}
   <h3 class="sec-h" id="map-h">Explore ${esc(W1.name)}</h3>${mapBlock(one)}
   <h3 class="sec-h" id="realms-h">${esc(REALMHEAD[one][0])}</h3>
   <p class="lede">${esc(REALMHEAD[one][1])}</p>
