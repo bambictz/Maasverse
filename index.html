@@ -244,6 +244,7 @@ a.lnk,button.lnk{color:var(--accent);background:none;border:0;padding:0;font:inh
 .war{margin-top:10px;padding:10px 12px;border-left:3px solid var(--bronze);background:var(--sunk);border-radius:0 var(--r) var(--r) 0;font-size:.93rem}
 .mapsvg{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;max-width:720px;margin-bottom:16px}
 .mapsvg svg{display:block;width:100%;height:auto}
+.mapsvg.pmap{max-width:440px;margin-inline:auto}
 .mapsvg .land{fill:var(--sunk);stroke:var(--line);stroke-width:1.5}
 .mapsvg .sea{fill:var(--bg)}
 .mapsvg .reg{stroke:var(--surface);stroke-width:2;cursor:pointer;transition:opacity .2s}
@@ -1036,15 +1037,17 @@ const ALLREALMS=[...REALMS_TOG,...COURTS,...REALMS_CC];
 const REALMHEAD={tog:["Kingdoms of Erilea","The kingdoms, empires and strongholds of the Throne of Glass world.","How the war hits"],acotar:["The Courts of Prythian","Prythian has seven courts: four seasonal (Spring, Summer, Autumn, Winter) and three solar (Dawn, Day, Night), plus the lands around them. Tap a court on the map to jump to it.","How the war hits this court"],cc:["Cities, Realms & Houses of Midgard","Where Crescent City happens, who rules each place, and the four Houses every Vanir belongs to.","In the story"]};
 /* Prythian schematic regions (fan-made, not to scale) */
 const REGIONS=[
- {id:"night",label:"Night Court",d:"M150 40 L460 30 L520 90 L470 170 L330 185 L190 175 L140 110 Z",lx:320,ly:105},
- {id:"winter",label:"Winter",d:"M470 170 L520 90 L570 120 L560 215 L470 230 Z",lx:515,ly:170},
- {id:"day",label:"Day",d:"M190 175 L330 185 L470 170 L470 230 L340 250 L230 240 Z",lx:335,ly:215},
- {id:"autumn",label:"Autumn",d:"M140 110 L190 175 L230 240 L210 300 L120 280 L100 190 Z",lx:162,ly:225},
- {id:"dawn",label:"Dawn",d:"M470 230 L560 215 L575 300 L470 310 L430 270 Z",lx:510,ly:268},
- {id:"summer",label:"Summer",d:"M120 280 L210 300 L250 340 L190 380 L105 350 Z",lx:170,ly:335},
- {id:"spring",label:"Spring",d:"M210 300 L230 240 L340 250 L430 270 L470 310 L420 360 L250 340 Z",lx:340,ly:305},
- {id:"human",label:"Human lands",d:"M105 350 L190 380 L250 340 L420 360 L470 310 L560 330 L560 440 L90 440 Z",lx:330,ly:410}
+ {id:"night",label:"Night Court",d:"M150 40 L270 32 L300 72 L292 108 L330 122 L338 150 L312 176 L300 205 L130 205 L112 182 L62 178 L20 168 L42 150 L92 140 L130 118 L140 78 Z",lx:210,ly:152},
+ {id:"day",label:"Day Court",d:"M130 205 L300 205 L345 210 L338 246 L302 272 L140 272 L112 252 L118 224 Z",lx:226,ly:244},
+ {id:"dawn",label:"Dawn Court",d:"M140 272 L302 272 L326 296 L312 328 L150 328 L132 304 Z",lx:228,ly:305},
+ {id:"winter",label:"Winter Court",d:"M150 328 L312 328 L306 384 L138 384 L126 358 Z",lx:222,ly:362},
+ {id:"summer",label:"Summer Court",d:"M138 384 L215 384 L208 448 L100 448 L92 418 Z",lx:154,ly:420},
+ {id:"autumn",label:"Autumn Court",d:"M215 384 L306 384 L334 408 L326 448 L208 448 Z",lx:266,ly:416},
+ {id:"spring",label:"Spring Court",d:"M100 448 L326 448 L318 504 L96 504 L84 478 Z",lx:206,ly:480},
+ {id:"human",label:"Human lands",d:"M96 504 L318 504 L326 540 L294 562 L210 560 L168 576 L92 602 L42 594 L82 562 Z",lx:200,ly:586}
 ];
+/* Lands around Prythian (not on the official map; placed loosely) */
+const PRY_EXTRA={nightmares:"M342 152 L372 144 L380 176 L356 196 Z",hybern:"M22 330 L62 316 L74 350 L50 380 L18 368 Z",prison:"M44 78 L74 72 L80 100 L52 106 Z",continent:"M368 380 L420 372 L420 530 L372 530 Z",wall:"M88 504 L324 504"};
 
 /* Eras: the big chapters of each world's history */
 const ERAS=[
@@ -1122,13 +1125,13 @@ const MAPPLACES=[
  ["pl-endovier","tog","Endovier","TOG",306,326,12,4,"start","The salt mines where Throne of Glass begins."],
  ["pl-doranelle","tog","Doranelle","HOF",72,252,0,18,"middle","The Fae city in the mountains of Wendlyn, across the sea."],
  ["pl-antica","tog","Antica","AB",238,438,12,4,"start","Capital of the southern continent and home of the Torre Cesme healers."],
- ["pl-velaris","acotar","Velaris","ACOMAF",668,172,12,4,"start","The hidden City of Starlight in the Night Court."],
- ["pl-prison","acotar","The Prison","ACOMAF",534,140,0,18,"middle","An island fortress for the oldest, deadliest beings."],
- ["pl-hybern","acotar","Hybern","ACOMAF",512,214,0,18,"middle","The island kingdom across the sea to the west."],
- ["pl-mountain","acotar","Under the Mountain","ACOTAR",672,238,12,4,"start","The court beneath the mountain at the heart of Prythian."],
- ["pl-spring","acotar","Spring Court","ACOTAR",700,288,12,4,"start","Tamlin's court of eternal spring, just north of the Wall."],
- ["pl-village","acotar","Feyre's village","ACOTAR",640,350,-12,4,"end","Where the Archeron sisters live, in the human lands south of the Wall."],
- ["pl-continent","acotar","The Continent","ACOSF",842,304,0,18,"middle","Fae and human kingdoms across the sea: Vallahan, Rask, Montesere."],
+ ["pl-velaris","acotar","Velaris","ACOMAF",584,157,-12,4,"end","The hidden City of Starlight in the Night Court."],
+ ["pl-prison","acotar","The Prison","ACOMAF",591,112,-12,4,"end","An island fortress for the oldest, deadliest beings."],
+ ["pl-hybern","acotar","Hybern","ACOMAF",582,267,-12,4,"end","The island kingdom across the sea to the west."],
+ ["pl-mountain","acotar","Under the Mountain","ACOTAR",646,300,-14,0,"end","Amarantha's court, deep beneath a mountain in Prythian."],
+ ["pl-spring","acotar","Spring Court","ACOTAR",650,349,-12,4,"end","Tamlin's court of eternal spring, just north of the Wall."],
+ ["pl-village","acotar","Feyre's village","ACOTAR",692,384,12,4,"start","Where the Archeron sisters live, in the human lands south of the Wall."],
+ ["pl-continent","acotar","The Continent","ACOSF",786,328,0,18,"middle","Fae and human kingdoms across the sea: Vallahan, Rask, Montesere."],
  ["pl-rift","cc","Northern Rift","HOEAB",420,500,12,4,"start","A tear between Midgard and Hel, guarded for thousands of years."],
  ["pl-lunathion","cc","Lunathion","HOEAB",420,566,12,4,"start","Crescent City itself, in the territory of Valbara."],
  ["pl-eternal","cc","Eternal City","HOSAB",560,612,12,4,"start","Seat of the Asteri, on the continent of Pangera."],
@@ -1155,11 +1158,11 @@ function illustratedMap(opts={}){
  for(let i=0;i<4;i++)eM+=pk(62+(rnd()-.5)*8,236+i*9,12+rnd()*5);
  let eT="";[[292,168,14],[318,198,8],[205,215,8],[330,270,7],[210,362,6]].forEach(([cx,cy,n])=>{for(let i=0;i<n;i++)eT+=tr(cx+(rnd()-.5)*44,cy+(rnd()-.5)*24,9+rnd()*5)});
  // Prythian decor
- let pS="";for(let i=0;i<22;i++)pS+=`<circle cx="${(575+rnd()*190).toFixed(1)}" cy="${(135+rnd()*55).toFixed(1)}" r="${(rnd()*1.3+.4).toFixed(2)}" fill="#fff" opacity=".85"/>`;
- let pM="";for(let i=0;i<6;i++)pM+=pk(612+i*12+(rnd()-.5)*4,128+(rnd()-.5)*5,15+rnd()*6);
- let pT="";[[700,300,8],[610,268,6],[760,262,6]].forEach(([cx,cy,n])=>{for(let i=0;i<n;i++)pT+=tr(cx+(rnd()-.5)*40,cy+(rnd()-.5)*18,8+rnd()*4)});
+ let pS="";for(let i=0;i<22;i++)pS+=`<circle cx="${(600+rnd()*140).toFixed(1)}" cy="${(104+rnd()*58).toFixed(1)}" r="${(rnd()*1.3+.4).toFixed(2)}" fill="#fff" opacity=".85"/>`;
+ let pM="";for(let i=0;i<6;i++)pM+=pk(650+i*12+(rnd()-.5)*4,100+(rnd()-.5)*4,14+rnd()*5);
+ let pT="";[[722,312,7],[700,345,6],[642,312,4]].forEach(([cx,cy,n])=>{for(let i=0;i<n;i++)pT+=tr(cx+(rnd()-.5)*40,cy+(rnd()-.5)*18,8+rnd()*4)});
  const regs=REGIONS.map(r=>`<path d="${r.d}" fill="${COURTCOL[r.id]}" opacity="${r.id==="human"?.18:.42}" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`).join("");
- const rlab=REGIONS.filter(r=>r.id!=="human"&&r.id!=="spring").map(r=>`<text class="reg-t" x="${r.lx}" y="${r.ly+(r.id==="night"?32:0)}" text-anchor="middle" style="font-size:17px">${esc(r.label.replace(" Court","").toUpperCase())}</text>`).join("");
+ const rlab=REGIONS.filter(r=>r.id!=="human"&&r.id!=="spring").map(r=>`<text class="reg-t" x="${r.lx}" y="${r.ly+5}" text-anchor="middle" style="font-size:18px">${esc(r.label.replace(" Court","").toUpperCase())}</text>`).join("");
  // Midgard decor: city grid and skyline
  let grid="";for(let i=0;i<6;i++)grid+=`<path d="M${340+i*22} 520 L${330+i*22} 640" stroke="#9cc7bd" stroke-width="1" opacity=".7"/><path d="M325 ${530+i*20} L470 ${522+i*20}" stroke="#9cc7bd" stroke-width="1" opacity=".7"/>`;
  const sky=[[402,10],[409,18],[416,12],[423,24],[431,14],[438,20],[445,9]].map(([x,h])=>`<rect x="${x}" y="${580-h}" width="6" height="${h}" fill="#2f5f68"/>`).join("");
@@ -1198,18 +1201,19 @@ function illustratedMap(opts={}){
   <text class="reg-t" x="222" y="170" text-anchor="middle">TERRASEN</text><text class="reg-t" x="270" y="292" text-anchor="middle">ADARLAN</text>${hideStart("HOF")?"":`<text class="reg-t" x="74" y="318" text-anchor="middle">WENDLYN</text>`}
  </g>
  <g clip-path="url(#${U}cP)"><circle cx="680" cy="250" r="200" fill="url(#${U}seaP)"/><rect x="470" y="40" width="420" height="420" fill="url(#${U}wv)"/>
-  <g transform="translate(476 109) scale(.6)">
-   <path d="M150 40 L460 30 L520 90 L570 120 L560 215 L575 300 L560 330 L560 440 L90 440 L105 350 L120 280 L100 190 L140 110 Z" fill="#ebe5f3" stroke="#6f6890" stroke-width="2.5"/>
+  <g transform="translate(554 58) scale(.6)">
+   <path d="M150 40 L270 32 L300 72 L292 108 L330 122 L338 150 L312 176 L300 205 L345 210 L338 246 L302 272 L326 296 L312 328 L306 384 L334 408 L326 448 L318 504 L326 540 L294 562 L210 560 L168 576 L92 602 L42 594 L82 562 L96 504 L84 478 L100 448 L92 418 L138 384 L126 358 L150 328 L132 304 L140 272 L112 252 L118 224 L130 205 L112 182 L62 178 L20 168 L42 150 L92 140 L130 118 L140 78 Z" fill="#ebe5f3" stroke="#6f6890" stroke-width="2.5"/>
    ${regs}
-   <path d="M20 140 L80 110 L95 170 L60 230 L18 210 Z" fill="#e4d9e0" stroke="#6f6890" stroke-width="2.5"/>
-   <path d="M70 40 L110 34 L118 70 L80 76 Z" fill="#c9c3d6" stroke="#6f6890" stroke-width="2.5"/>
-   <path d="M600 250 L670 230 L700 440 L605 440 Z" fill="#e3e6ef" stroke="#6f6890" stroke-width="2.5"/>
-   <path d="M90 352 L560 322" stroke="#a33f32" stroke-width="4" stroke-dasharray="10 7" fill="none"/>
+   <path d="${PRY_EXTRA.nightmares}" fill="${COURTCOL.night}" opacity=".42" stroke="#6f6890" stroke-width="2.5"/>
+   <path d="${PRY_EXTRA.hybern}" fill="#e4d9e0" stroke="#6f6890" stroke-width="2.5"/>
+   <path d="${PRY_EXTRA.prison}" fill="#c9c3d6" stroke="#6f6890" stroke-width="2.5"/>
+   <path d="${PRY_EXTRA.continent}" fill="#e3e6ef" stroke="#6f6890" stroke-width="2.5"/>
+   <path d="${PRY_EXTRA.wall}" stroke="#a33f32" stroke-width="4" stroke-dasharray="10 7" fill="none"/>
    ${rlab}
   </g>
   ${pS}${pM}${pT}
-  <g transform="translate(663 226)"><path d="M0 16 L9 0 L18 16Z" fill="#6c6480"/><path d="M9 0 L18 16 L12 16Z" fill="#4e4762"/></g>
-  <text class="reg-t" x="640" y="370" text-anchor="middle">HUMAN LANDS</text>
+  <g transform="translate(652 300)"><path d="M0 16 L9 0 L18 16Z" fill="#6c6480"/><path d="M9 0 L18 16 L12 16Z" fill="#4e4762"/></g>
+  <text class="reg-t" x="686" y="414" text-anchor="middle">HUMAN LANDS</text>
  </g>
  <g clip-path="url(#${U}cM)"><circle cx="455" cy="585" r="165" fill="url(#${U}seaM)"/><rect x="285" y="415" width="340" height="340" fill="url(#${U}wv)"/>
   <path d="M330 520 L380 490 L440 485 L480 510 L470 560 L440 600 L400 640 L360 650 L325 615 L315 565 Z" fill="#dfe9e2" stroke="#4f7a72" stroke-width="1.5"/>
@@ -1621,17 +1625,24 @@ function courtCard(ct){
  <div class="war"><b class="lbl">${esc(ct.warL||REALMHEAD[w][2])}</b>${sp(hideG(riskG(ct.war,ct.warB)),key+"-w",esc(ct.war))}</div>`;
  return `<article class="card" id="${key}" style="border-top:4px solid ${COURTCOL[ct.id]}">${hideStart(ct.b)?sp(true,key,inner,"div"):inner}</article>`}
 function prythianMap(){
- const regs=REGIONS.map(r=>`<path class="reg" tabindex="0" role="button" aria-label="${esc(r.label)}" data-court="${r.id}" d="${r.d}" fill="${COURTCOL[r.id]}" style="opacity:.78"/>`).join("")+REGIONS.map(r=>`<text x="${r.lx}" y="${r.ly}" text-anchor="middle" style="fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:3px">${esc(r.label)}</text>`).join("");
- return `<div class="mapsvg"><svg viewBox="0 0 680 460" role="img" aria-label="Schematic map of Prythian's courts">
-  <rect class="sea" width="680" height="460"/>
-  <text x="40" y="30" class="sm">Sea</text>
-  <path class="land" d="M20 140 L80 110 L95 170 L60 230 L18 210 Z"/><text x="56" y="175" text-anchor="middle">Hybern</text>
-  <path class="land" d="M70 40 L110 34 L118 70 L80 76 Z"/><text x="94" y="92" text-anchor="middle" class="sm">The Prison</text>
+ const regs=REGIONS.map(r=>`<path class="reg" tabindex="0" role="button" aria-label="${esc(r.label)}" data-court="${r.id}" d="${r.d}" fill="${COURTCOL[r.id]}" style="opacity:.8"/>`).join("")
+  +`<path class="reg" tabindex="-1" aria-hidden="true" data-court="night" d="${PRY_EXTRA.nightmares}" fill="${COURTCOL.night}" style="opacity:.8"/>`
+  +REGIONS.map(r=>`<text x="${r.lx}" y="${r.ly}" text-anchor="middle" style="fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.5);stroke-width:3px">${esc(r.label)}</text>`).join("");
+ return `<div class="mapsvg pmap"><svg viewBox="0 0 420 620" role="img" aria-label="Map of Prythian's courts, north at the top: the Night Court, then Day, Dawn and Winter, then Summer and Autumn side by side, then Spring, the Wall and the human lands">
+  <rect class="sea" width="420" height="620"/>
+  <path class="land" d="${PRY_EXTRA.prison}"/><text x="62" y="122" text-anchor="middle" class="sm">The Prison</text>
+  <path class="land" d="${PRY_EXTRA.hybern}"/><text x="46" y="398" text-anchor="middle">Hybern</text>
+  <path class="land" d="${PRY_EXTRA.continent}"/><text x="398" y="456" text-anchor="middle" transform="rotate(-90 398 456)" class="sm">The Continent</text>
   ${regs}
-  <path class="land" d="M600 250 L670 230 L675 440 L605 440 Z"/><text x="638" y="340" text-anchor="middle" transform="rotate(-90 638 340)">The Continent</text>
-  <path d="M90 352 L560 322" stroke="var(--bronze)" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/><text x="470" y="346" class="sm">the old Wall</text>
+  <path d="M160 64 l8 -12 8 12 M176 64 l8 -14 8 14 M192 64 l8 -11 8 11 M208 64 l8 -13 8 13 M224 64 l8 -10 8 10" stroke="#fff" stroke-width="1.6" fill="none" opacity=".85"/>
+  <text x="215" y="30" text-anchor="middle" class="sm">Illyrian Mountains</text>
+  <path d="M50 166 l4 -6 4 6 -4 6z" fill="#ffd27a"/><text x="62" y="192" text-anchor="middle" class="sm" style="fill:var(--fg)">Velaris</text>
+  <text x="360" y="214" text-anchor="middle" class="sm">Court of Nightmares</text>
+  <text x="290" y="440" text-anchor="middle" class="sm" style="fill:#fff">The Forest House</text>
+  <path d="${PRY_EXTRA.wall}" stroke="var(--bronze)" stroke-width="3" stroke-dasharray="8 5" fill="none"/><text x="336" y="508" class="sm">The Wall</text>
+  <path d="M220 540 l6 -6 6 6 v6 h-12z" fill="var(--muted)"/><text x="226" y="560" text-anchor="middle" class="sm">Feyre's village</text>
  </svg></div>
- <p class="note">Fan-made schematic, not to scale and not the official map. It shows roughly where the courts sit relative to one another.</p>`}
+ <p class="note">Fan-made map, drawn from the map in the books: north is at the top. Hybern, the Prison and the Continent aren't on that map, so their places are rough.</p>`}
 function worldCard(t,open){
  const lm=t.places.map(([n,d,b],i)=>`<li>${sp(hideStart(b),t.id+"-p"+i,`<b>${esc(n)}</b> <span style="color:var(--muted)">${esc(d)}</span>`)}</li>`).join("");
  const kv=t.kv.map(([k,val,g],i)=>`<dt>${esc(k)}</dt><dd>${sp(hideG(g),t.id+"-kv"+i,esc(val))}</dd>`).join("");
