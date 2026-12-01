@@ -167,6 +167,74 @@ a.lnk,button.lnk{color:var(--accent);background:none;border:0;padding:0;font:inh
 .news b{font-family:var(--display);font-size:1.12rem;font-weight:600;line-height:1.2}
 .news .when{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--bronze)}
 .news .big{font-family:var(--mono);font-size:1.8rem;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+/* welcome banner (Book Guide) */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:center;margin:0 0 26px;padding:26px 26px 22px;border-radius:18px;overflow:hidden;color:#fff;
+ background:radial-gradient(1.5px 1.5px at 10% 20%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 78% 14%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 82%,#e9dcff 50%,transparent 51%),radial-gradient(1px 1px at 60% 40%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 92% 70%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 26% 60%,#fff 50%,transparent 51%),radial-gradient(circle at 88% 8%,#e6aa5a40,transparent 42%),radial-gradient(circle at 8% 100%,#3fc1b240,transparent 45%),linear-gradient(160deg,#4a3c96,#2a2166 45%,#100d28)}
+.hero .eyebrow{color:#e3c27a}
+.hero-h{font-size:clamp(1.6rem,4vw,2.3rem);color:#fff;margin:4px 0 8px;font-weight:600}
+.hero-h span{font-style:italic;font-size:1.45em;color:#d9ccff;display:inline-block;line-height:.95;letter-spacing:.01em}
+.hero p{margin:0 0 12px;color:#e6e1fa;max-width:52ch}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.stats span{background:#ffffff1f;border:1px solid #ffffff33;border-radius:999px;padding:4px 12px;font-size:.85rem;color:#fff}
+.stats b{font-family:var(--display);font-size:1.15rem;margin-right:3px}
+.hero-act{display:flex;flex-wrap:wrap;gap:8px}
+.hero .buybtn{background:#fff;color:#2a2166;border-color:#fff}
+.hero .buybtn.ghost{background:#ffffff14;color:#fff;border-color:#ffffff66}
+.hero-covers{position:relative;height:230px}
+.hero-cv{position:absolute;top:10px;width:128px;padding:0;border:0;background:none;cursor:pointer;border-radius:6px;box-shadow:0 14px 30px rgba(10,8,40,.5);transition:transform .25s}
+.hero-cv .cover,.hero-cv .spine{border-radius:6px}
+.hc0{left:calc(50% - 170px);transform:rotate(-9deg) translateY(14px)}
+.hc1{left:calc(50% - 64px);z-index:2;transform:translateY(-4px)}
+.hc2{left:calc(50% + 42px);transform:rotate(9deg) translateY(14px)}
+.hero-cv:hover,.hero-cv:focus-visible{transform:translateY(-12px) rotate(0);z-index:3}
+.hero-w{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:#e6e1fa;margin:-4px 0 12px}
+.hero-w i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+@media (max-width:700px){.hero{grid-template-columns:1fr;padding:20px 16px 16px}.hero-covers{height:170px;order:-1}.hero-cv{width:92px}.hc0{left:calc(50% - 125px)}.hc1{left:calc(50% - 46px)}.hc2{left:calc(50% + 33px)}}
+@media (prefers-reduced-motion:reduce){.hero-cv{transition:none}}
+/* illustrated map */
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.mapwrap>*{min-width:0}
+@media (max-width:860px){.mapwrap{grid-template-columns:1fr}}
+.mapsvg.imap{background:#14112c;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;max-width:none;margin:0}
+.imap svg{display:block;width:100%;height:auto}
+.imap text{font-family:var(--display);fill:#2b2740;pointer-events:none}
+.imap .lab{paint-order:stroke;stroke:#f5f0e4;stroke-width:4px;stroke-linejoin:round;font-size:14px;font-weight:600}
+.imap .wt{font-family:var(--mono);font-size:19px;letter-spacing:.22em;fill:#f3eefc;font-weight:600}
+.imap .ws{font-family:var(--display);font-style:italic;font-size:14px;fill:#bdb4dc}
+.imap .reg-t{font-style:italic;letter-spacing:.14em;fill:#5d5578;font-size:11px}
+.imap .note-t{font-family:var(--body);font-style:italic;font-size:11px;fill:#cfc8e6}
+.imap .xo-t{font-family:var(--body);font-style:italic;font-size:12px;fill:#e9dcff}
+.imap svg>:not(.pin){pointer-events:none}
+.imap .pin{cursor:pointer;outline:none}
+.imap .pin .hit{fill:transparent;stroke:none}
+.imap .pin .drop{stroke:#fff;stroke-width:2;transition:transform .2s;transform-box:fill-box;transform-origin:50% 100%}
+.imap .pin:hover .drop,.imap .pin:focus-visible .drop,.imap .pin.on .drop{transform:scale(1.2)}
+.imap .pin.on .drop{stroke:#14112c;stroke-width:2.5}
+.imap .pin:focus-visible .lab{stroke:#ffe2a8}
+.imap .pin.dim{opacity:.28}
+.imap .pin.dim .lab{display:none}
+@media (prefers-reduced-motion:reduce){.imap .pin .drop{transition:none}}
+@media (max-width:600px){.mapsvg.imap{overflow-x:auto}.mapsvg.imap svg{min-width:640px}}
+.places{display:grid;gap:6px;max-height:560px;overflow:auto;padding-right:2px}
+.place{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:9px 12px;font-size:.92rem;scroll-margin-top:180px;cursor:pointer;text-align:left;font:inherit;color:var(--fg);width:100%;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}
+.place b{font-family:var(--display);font-weight:600;font-size:1.05rem}
+.place .pd{grid-column:2;color:var(--muted);font-size:.9rem}
+.place.flash,.place.on{box-shadow:0 0 0 2px var(--accent)}
+.place .n{font-family:var(--mono);font-size:.7rem;color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;padding:0 5px}
+.place-h{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.map-hint{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+/* recaps: book picker + cover header + where-it-happens map */
+.rc-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.rc-pick label{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);width:100%}
+.rc-pick select{font:inherit;font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--fg);flex:1 1 0;min-width:0;min-height:44px}
+.rc-nav{min-width:44px;min-height:44px;padding:0 12px}
+.rc-nav[disabled]{opacity:.4;cursor:default}
+.recap .bk-head{margin-bottom:6px}
+.recap .bk-head h3{font-size:1.6rem}
+.rc-where{margin-top:18px}
+.rc-where .mapsvg.imap{margin-top:6px}
+.rc-where .chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rc-where .chips2 button{font:inherit;font-size:.85rem;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 /* courts */
 .court-h{display:flex;gap:10px;align-items:center}
 .court-dot{width:28px;height:28px;border-radius:50%;flex-shrink:0;border:2px solid var(--line)}
@@ -250,14 +318,25 @@ dialog.spd::backdrop{background:rgba(10,8,22,.65)}
 .spd .in{padding:22px 22px 18px}
 .spd h2{margin:6px 0 8px}
 .spd p{margin:0 0 16px;color:var(--muted);font-size:.95rem}
-.spd .opts{display:grid;gap:7px}
-.spd .opts button{text-align:left;font:inherit;cursor:pointer;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:var(--r);padding:8px 14px}
-.spd .opts button:hover{border-color:var(--accent)}
-.spd .opts button.cur{border-color:var(--wc,var(--accent));background:var(--sunk);box-shadow:inset 4px 0 0 var(--wc,var(--accent))}
-.spd .opts b{display:block;font-weight:700}
-.spd .opts span{display:block;font-size:.84rem;color:var(--muted)}
-.spd .fine{margin:12px 0 0;font-size:.82rem}
-.spd .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:16px;position:sticky;bottom:-18px;background:var(--surface);padding:10px 0}
+.spd .opts{display:grid;gap:12px}
+.sp-quick{display:flex;flex-wrap:wrap;gap:8px}
+.spd .opts .chip{text-align:center}
+.sp-ser{border:1px solid var(--line);border-top:3px solid var(--wc,var(--line));border-radius:var(--r);margin:0;padding:6px 10px 8px;display:grid;gap:2px}
+.sp-ser legend{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:0 6px;font-family:var(--display);font-size:1.05rem;font-weight:600;max-width:100%}
+.sp-ser legend .sw-n{white-space:nowrap}
+.sp-ser legend small{font-family:var(--body);font-weight:400;font-size:.8rem;color:var(--muted)}
+.sp-ser legend .lnk{font-family:var(--body);font-weight:400;font-size:.82rem;margin-left:4px}
+.sp-bk{display:grid;grid-template-columns:22px 26px 1fr;gap:10px;align-items:center;padding:6px 4px;border-radius:6px;cursor:pointer;min-height:44px}
+.sp-bk:hover{background:var(--sunk)}
+.sp-bk input{width:20px;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
+.sp-bk .mini{display:block;width:26px}
+.sp-bk .mini .spine{padding:0;box-shadow:none}
+.sp-bk .mini .spine span{display:none}
+.sp-bk .mini .cover{box-shadow:none}
+.sp-bk b{display:block;font-weight:700;font-size:.95rem;line-height:1.2}
+.sp-bk small{display:block;font-size:.8rem;color:var(--muted)}
+.sp-foot{position:sticky;bottom:-18px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px -22px 0;padding:12px 22px;background:var(--surface);border-top:1px solid var(--line)}
+.sp-foot span{font-size:.86rem;color:var(--muted)}
 /* ---- The Reader's Atlas extras ---- */
 .atlas{margin-left:auto;display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;align-self:center}
 .atlas:hover{color:var(--fg);border-color:var(--accent)}
@@ -272,6 +351,10 @@ footer.site h2{font-size:1.5rem}
 .kofi,.home,.social{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:var(--r);font-weight:500;text-decoration:none}
 .kofi{background:var(--accent);color:var(--accent-ink)}
 .kofi:hover{filter:brightness(1.1)}
+.tipbox{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--r);background:var(--bg);max-width:820px}
+.tipbox p{margin:0;flex:1 1 320px;min-width:0;font-size:.98rem;line-height:1.5;color:var(--fg)}
+.tipbox .kofi{flex:none;justify-content:center;font-weight:600}
+@media (max-width:700px){.tipbox{padding:14px}.tipbox p{flex-basis:100%}.tipbox .kofi{width:100%}}
 .home,.social{border:1px solid var(--line);color:var(--fg)}
 .home:hover,.social:hover{border-color:var(--accent)}
 .kofi svg,.home svg,.social svg{width:18px;height:18px;flex-shrink:0}
@@ -358,8 +441,11 @@ footer.site h2{font-size:1.5rem}
       <p class="fine" style="margin-top:4px">17 books across three series, in reading order, each with a link to buy, plus the three still to come.</p>
     </div>
     <div><button type="button" class="buybtn ghost" id="readbooks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Go to the Book Guide</button></div>
+    <div class="tipbox">
+      <p>Every guide is free. If they've helped you, you can say thanks with a small tip on Ko-fi. It covers hosting and the next book I map.</p>
+      <a class="kofi" href="https://ko-fi.com/readersatlas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 4v1.5M11.5 3v2.5"/></svg>Leave a tip on Ko-fi</a>
+    </div>
     <div class="foot-actions">
-      <a class="kofi" href="https://ko-fi.com/readersatlas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 4v1.5M11.5 3v2.5"/></svg>Buy me a coffee</a>
       <div class="socials"><a class="social" href="https://www.instagram.com/readers.atlas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>@readers.atlas</a>
       <a class="social" href="https://www.tiktok.com/@readers.atlas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.8 2.3 4.6 5 5"/></svg>TikTok</a></div>
       <a class="home" href="https://readersatlas.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>More guides at The Reader's Atlas</a>
@@ -371,11 +457,11 @@ footer.site h2{font-size:1.5rem}
 <dialog class="spd" id="spd" aria-labelledby="spd-t">
   <div class="in">
     <p class="eyebrow">Spoiler warning</p>
-    <h2 id="spd-t">How far have you read?</h2>
-    <p>The Maasverse is three series, and plenty of readers only know one. Pick where you are in each, and I'll blur anything from later books. Crossover facts stay hidden until you've finished every book they touch. Tap a blurred item to peek, or change this any time with the eye button at the top.</p>
+    <h2 id="spd-t">Which books have you read?</h2>
+    <p>Tick every book you've finished, in any order and in any series. Anything from a book you haven't ticked stays blurred, and crossover facts stay hidden until you've read every book they touch. Tap a blurred item to peek, or change this any time with the eye button at the top.</p>
     <div class="opts" id="spd-opts"></div>
-    <div class="acts"><button type="button" class="buybtn ghost" id="sp-all">I don't mind spoilers</button><button type="button" class="buybtn" id="sp-done">Done</button></div>
-    <p class="fine">Your choice is remembered on this device.</p>
+    <div class="sp-foot"><span id="spd-count" role="status"></span><button type="button" class="buybtn" id="spd-save">Save</button></div>
+    <p class="fine">Your choices are remembered on this device.</p>
   </div>
 </dialog>
 </footer>
@@ -473,7 +559,7 @@ const BOOKLIST=[
   trope:"The Valkyrie Cycle, Movement I · multi-POV",
   plot:"Koschei the Deathless, long bound to a mountain lake, is stirring on the continent, and powerful allies are gathering to take back the human lands. Still recovering from the Hybern war and split by betrayals, Prythian's courts must find their way back to each other.",
   note:"Out 27 October 2026. Read House of Flame and Shadow first.",
-  cast:["azriel","nesta","feyre","rhys","lucien","elain","gwyn","mor","cassian","koschei"]}
+  cast:["azriel","nesta","feyre","rhys","lucien","elain","gwyn","mor","cassian","nyx","clotho","bryaxis","vassa","jurian","koschei"]}
 ];
 const UPCOMING=[
  {c:"ACOFM",s:"acotar",title:"A Court of Forgotten Melody",sub:"The Valkyrie Cycle, Movements II & III",date:"12 January 2027",iso:"2027-01-12",g:"ACOSH",note:"ACOTAR 7 continues straight on from Splintered Harmony. Maas describes books 6 to 8 as one huge story told in four movements. Read Throne of Glass and Crescent City before this one if you haven't.",buy:true},
@@ -589,7 +675,8 @@ const CHARS=[
   story:"His childhood is finally shown, and he begins a secret affair with Elain.",stG:"ACOSH",conn:"Rhys's brother-in-arms"},
  {id:"mor",name:"Mor",w:"acotar",role:"sup",b:"ACOMAF",aka:"The Morrigan",
   job:"Third of the Night Court",feat:"Golden, bright and fierce. Rhys's cousin, who escaped the Court of Nightmares.",
-  twist:"She loves females, a truth she's hidden for centuries.",twG:"ACOWAR",conn:"Rhys's cousin"},
+  twist:"She loves females, a truth she's hidden for centuries.",twG:"ACOWAR",
+  story:"She leads the talks at Storr, then leaves for Vallahan with Elain.",stG:"ACOSH",conn:"Rhys's cousin"},
  {id:"amren",name:"Amren",w:"acotar",role:"sup",b:"ACOMAF",aka:"Rhys's Second",
   job:"Second of the Night Court",feat:"Small, silver-eyed and terrifying. Loves jewellery, puzzles and blood.",
   twist:"She's an ancient being from another world, trapped in a Fae body.",twG:"ACOWAR",
@@ -620,6 +707,85 @@ const CHARS=[
   job:"Death-lord bound to a lake on the continent",feat:"Ancient and patient. He holds Vassa under a curse.",
   twist:"He works through the human queen Briallyn to reach beyond his lake.",twG:"ACOSF",
   story:"He is stirring, and rival powers hunt the box said to hold his death.",stG:"ACOSH",conn:"Vassa's captor"},
+
+ /* ---- Prythian: more of the cast (added for A Court of Splintered Harmony) ---- */
+ {id:"nyx",name:"Nyx",w:"acotar",role:"sup",b:"ACOSF",aka:"The newest Inner Circle member",
+  job:"Infant son of the High Lord and Lady of the Night Court",feat:"Born to High Fae and Illyrian parents, and guarded by the whole Inner Circle.",
+  story:"Bryaxis bursts in on his Naming Day.",stG:"ACOSH",conn:"Feyre and Rhysand's son"},
+ {id:"clotho",name:"Clotho",w:"acotar",role:"sup",b:"ACOSF",aka:"High Priestess of the Library",
+  job:"Head of the priestesses in the library under the House of Wind",feat:"Silent and steady. She speaks by writing, and her hands were badly hurt long ago.",
+  story:"When Bryaxis returns, she blocks the library doors and reveals that the priestesses' Song of Returning called it home.",stG:"ACOSH",conn:"Nesta's ally; Gwyn's mentor"},
+ {id:"merrill",name:"Merrill",w:"acotar",role:"sup",b:"ACOSF",aka:"Library scholar",
+  job:"Priestess and researcher in the library",feat:"Brilliant, demanding and impatient. Gwyn works as her assistant.",conn:"Gwyn's supervisor"},
+ {id:"roslin",name:"Roslin",w:"acotar",role:"sup",b:"ACOSF",aka:"Priestess",
+  job:"Priestess who trains with the Valkyries",feat:"Chatty, and has lived in the library for decades.",conn:"Gwyn's fellow priestess"},
+ {id:"deirdre",name:"Deirdre",w:"acotar",role:"sup",b:"ACOSF",aka:"Priestess",
+  job:"Priestess who trains with the Valkyries",feat:"Quiet, and happiest working alone among the stacks.",conn:"Gwyn's fellow priestess"},
+ {id:"bryaxis",name:"Bryaxis",w:"acotar",role:"bad",b:"ACOMAF",aka:"The fear in the library",
+  job:"A creature of pure fear, once trapped deep in the library",feat:"A shifting darkness that takes the shape of whatever its victim fears most.",
+  twist:"Feyre frees it to fight for the Night Court against Hybern.",twG:"ACOWAR",
+  story:"It returns and attacks Nyx's Naming Day. Nesta drives it off, and it turns out it came back to the library seeking sanctuary.",stG:"ACOSH",conn:"Feyre's uneasy ally"},
+ {id:"keir",name:"Keir",w:"acotar",role:"bad",b:"ACOMAF",aka:"Steward of the Hewn City",
+  job:"Ruler of the Court of Nightmares under Rhysand",feat:"Cold, proud and cruel, especially to his own daughter.",conn:"Mor's father"},
+ {id:"devlon",name:"Devlon",w:"acotar",role:"sup",b:"ACOMAF",aka:"Lord of Windhaven",
+  job:"Illyrian warlord of the Windhaven camp",feat:"Gruff and old-fashioned, with no time for females who want to fight.",
+  story:"Azriel's prelude shows Devlon training him as a boy.",stG:"ACOSH",conn:"Cassian's old trainer"},
+ {id:"nuala",name:"Nuala",w:"acotar",role:"sup",b:"ACOMAF",aka:"Half-wraith spy",
+  job:"Maid in the town house and one of Azriel's spies",feat:"Half-wraith, able to melt into shadow. Quiet and kind.",conn:"Cerridwen's twin"},
+ {id:"cerridwen",name:"Cerridwen",w:"acotar",role:"sup",b:"ACOMAF",aka:"Half-wraith spy",
+  job:"Maid in the town house and one of Azriel's spies",feat:"Half-wraith, like her twin, and close to Elain.",conn:"Nuala's twin"},
+ {id:"erebos",name:"Erebos",w:"acotar",role:"sup",b:"ACOSH",aka:"A shadow",
+  job:"One of Azriel's shadows",feat:"A shadow with a name and a will of its own, which reports back to Azriel.",conn:"Azriel's shadow"},
+ {id:"maxtus",name:"Maxtus",w:"acotar",role:"bad",b:"ACOSH",aka:"Azriel's father",
+  job:"Illyrian lord",feat:"Cold and cruel. Azriel spent much of his childhood shut away in a single room in his house.",conn:"Azriel's father"},
+ {id:"madja",name:"Madja",w:"acotar",role:"sup",b:"ACOMAF",aka:"Healer of Velaris",
+  job:"High Fae healer",feat:"The Night Court's trusted healer, gentle and very skilled.",conn:"The Inner Circle's healer"},
+ {id:"ressina",name:"Ressina",w:"acotar",role:"sup",b:"ACOFAS",aka:"Velaris artist",
+  job:"Faerie painter in the Rainbow of Velaris",feat:"Warm and generous. She helps Feyre open a studio that teaches art.",conn:"Feyre's friend"},
+ {id:"tarquin",name:"Tarquin",w:"acotar",role:"sup",b:"ACOMAF",aka:"High Lord of the Summer Court",
+  job:"High Lord of the Summer Court",feat:"The youngest High Lord, idealistic and proud, rebuilding his island city of Adriata.",
+  twist:"Feyre steals from his treasury, and he never forgives it.",twG:"ACOMAF",
+  story:"He flatly refuses to join the Night Court against Koschei.",stG:"ACOSH",conn:"Cresseida's cousin"},
+ {id:"cresseida",name:"Cresseida",w:"acotar",role:"sup",b:"ACOMAF",aka:"Princess of Adriata",
+  job:"Summer Court princess",feat:"Sharp and watchful, with a talent for glamours.",conn:"Tarquin's cousin; Varian's sister"},
+ {id:"varian",name:"Varian",w:"acotar",role:"sup",b:"ACOMAF",aka:"Prince of Adriata",
+  job:"Captain of Tarquin's guard",feat:"Loyal, steady and broad-shouldered.",love:"Amren",loveG:"ACOWAR",conn:"Cresseida's brother"},
+ {id:"kallias",name:"Kallias",w:"acotar",role:"sup",b:"ACOWAR",aka:"High Lord of the Winter Court",
+  job:"High Lord of the Winter Court",feat:"Reserved and careful, with ice magic.",love:"Viviane, his mate",loveG:"ACOWAR",conn:"Viviane's mate"},
+ {id:"viviane",name:"Viviane",w:"acotar",role:"sup",b:"ACOWAR",aka:"Lady of the Winter Court",
+  job:"Lady of the Winter Court",feat:"Warm, funny and outspoken.",love:"Kallias, her mate",loveG:"ACOWAR",conn:"Mor's old friend"},
+ {id:"thesan",name:"Thesan",w:"acotar",role:"sup",b:"ACOWAR",aka:"High Lord of the Dawn Court",
+  job:"High Lord of the Dawn Court",feat:"Calm and diplomatic, with a gift for healing. His winged Peregryns form his army.",conn:"Host of the High Lords' meeting"},
+ {id:"jurian",name:"Jurian",w:"acotar",role:"sup",b:"ACOMAF",aka:"Hero of the War",
+  job:"Human general from the War, five hundred years ago",feat:"Brash, scarred and haunted by Amarantha.",
+  twist:"Hybern brings him back from the dead with the Cauldron.",twG:"ACOMAF",
+  story:"He turns out to be secretly loyal to the humans, and now guards Queen Vassa.",stG:"ACOWAR",conn:"Vassa's protector"},
+ {id:"briallyn",name:"Briallyn",w:"acotar",role:"bad",b:"ACOWAR",aka:"Human queen",
+  job:"One of the mortal queens",feat:"Ambitious, and desperate for power and youth.",
+  twist:"She allies with Koschei, and Nesta destroys her.",twG:"ACOSF",dead:"ACOSF",conn:"Koschei's ally"},
+ {id:"alis",name:"Alis",w:"acotar",role:"sup",b:"ACOTAR",aka:"Spring Court servant",
+  job:"Tamlin's servant",feat:"Brisk, bark-skinned and secretly kind. She looks out for Feyre.",conn:"Feyre's ally at Spring"},
+ {id:"jesminda",name:"Jesminda",w:"acotar",role:"sup",b:"ACOTAR",aka:"Lucien's first love",
+  job:"A lesser faerie of the Autumn Court",feat:"The faerie Lucien loved before he fled his family.",
+  twist:"Lucien's father had her killed, which is why he left Autumn.",twG:"ACOTAR",dead:"ACOTAR",conn:"Lucien's lost love"},
+ {id:"weaver",name:"The Weaver",w:"acotar",role:"bad",b:"ACOMAF",aka:"Stryga",
+  job:"An ancient being in a cottage in the woods",feat:"Blind, ancient and terrifying. She weaves with threads of life and eats trespassers.",
+  twist:"She is Koschei's sister.",twG:"ACOSF",conn:"Koschei's sister"},
+ {id:"bonecarver",name:"The Bone Carver",w:"acotar",role:"bad",b:"ACOMAF",aka:"Prisoner of the Prison",
+  job:"An ancient death-being held in the Prison",feat:"Wears the shape of whoever he chooses, and carves bones in his cell.",conn:"Prisoner of the Prison"},
+ {id:"vallahanking",name:"The King of Vallahan",w:"acotar",role:"sup",b:"ACOSH",aka:"Ruler of Vallahan",
+  job:"King of Vallahan, on the Continent",feat:"Measured and calm, and he respects Mor's diplomacy.",conn:"The Queen of Vallahan's husband"},
+ {id:"vallahanqueen",name:"The Queen of Vallahan",w:"acotar",role:"bad",b:"ACOSH",aka:"Ruler of Vallahan",
+  job:"Queen of Vallahan",feat:"Hard-line and uncompromising. She doesn't think the Night Court is much of a threat.",conn:"The King of Vallahan's wife"},
+ {id:"vallahanprince",name:"The Prince of Vallahan",w:"acotar",role:"bad",b:"ACOSH",aka:"Heir of Vallahan",
+  job:"Prince of Vallahan",feat:"A skilled fighter with a teenager's temper, and not to be trusted.",
+  story:"His parents send him to hunt for a Made object.",stG:"ACOSH",conn:"Son of the Vallahan royals"},
+ {id:"bernion",name:"The Duke of Bernion",w:"acotar",role:"sup",b:"ACOSH",aka:"Montesere delegate",
+  job:"Nobleman of Montesere",feat:"A seasoned warrior who opposes an invasion, but will follow his king.",conn:"Montesere's delegate at Storr"},
+ {id:"vizier",name:"The Grand Vizier",w:"acotar",role:"bad",b:"ACOSH",aka:"Montesere delegate",
+  job:"Grand Vizier of Montesere",feat:"A sharp, dismissive administrator who outmanoeuvres his rivals.",conn:"Montesere's delegate at Storr"},
+ {id:"mistress",name:"The Mistress of the Unseen",w:"acotar",role:"bad",b:"ACOSH",aka:"Montesere priestess",
+  job:"High Priestess of Montesere",feat:"Servant of the Unseen Gods, and a quiet power in Montesere.",conn:"Montesere's delegate at Storr"},
 
  /* ---- Midgard ---- */
  {id:"bryce",name:"Bryce Quinlan",w:"cc",role:"lead",b:"HOEAB",aka:"B",
@@ -674,7 +840,7 @@ const CHARS=[
 
 /* Pronunciation: common readings, not official guidance */
 const PRON={celaena:"seh-LAY-nuh",chaol:"KAY-ol",dorian:"DOR-ee-un",nehemia:"neh-HEM-ee-uh",arobynn:"AIR-oh-bin",yrene:"eye-REEN",manon:"MAN-on",aedion:"AY-dee-on",lysandra:"lih-SAN-druh",elide:"eh-LEE-day",lorcan:"LOR-kun",maeve:"MAYV",erawan:"AIR-uh-wahn",
- feyre:"FAY-ruh",rhys:"REE-sand (Rhys: REES)",tamlin:"TAM-lin",lucien:"LOO-see-en",nesta:"NES-tuh",elain:"eh-LANE",cassian:"KASS-ee-un",azriel:"AZ-ree-el",mor:"MORE",amren:"AM-ren",amarantha:"am-uh-RAN-thuh",eris:"AIR-iss",helion:"HEE-lee-on",gwyn:"GWIN",koschei:"KOSH-ay",
+ feyre:"FAY-ruh",rhys:"REE-sand (Rhys: REES)",tamlin:"TAM-lin",lucien:"LOO-see-en",nesta:"NES-tuh",elain:"eh-LANE",cassian:"KASS-ee-un",azriel:"AZ-ree-el",mor:"MORE",amren:"AM-ren",amarantha:"am-uh-RAN-thuh",eris:"AIR-iss",helion:"HEE-lee-on",gwyn:"GWIN",koschei:"KOSH-ay",nyx:"NIX",clotho:"KLOH-tho",keir:"KEER",tarquin:"TAR-kwin",cresseida:"kreh-SAY-duh",varian:"VAIR-ee-un",kallias:"KAL-ee-us",viviane:"VIV-ee-an",thesan:"THEH-san",jurian:"JUR-ee-un",briallyn:"bree-AL-in",bryaxis:"bry-AX-is",nuala:"NOO-luh",cerridwen:"KER-id-wen",erebos:"AIR-eh-bos",madja:"MAJ-uh",maxtus:"MAX-tus",
  bryce:"BRISE",hunt:"HUNT ATH-uh-lar",danika:"DAN-ih-kuh",ruhn:"ROON",lidia:"LID-ee-uh SER-vos",ithan:"EYE-thun",tharion:"THAIR-ee-on",lehabah:"leh-HAH-bah",jesiba:"jeh-SEE-buh",aidas:"AY-dus",rigelus:"RYE-jel-us",theia:"THAY-uh"};
 
 /* Connections: [a, b, type, label, gate] */
@@ -692,6 +858,13 @@ const EDGES=[
  ["lucien","beron","fam","raised as his son","ACOWAR"],["lucien","helion","fam","true father","ACOWAR"],["eris","beron","fam","father","ACOWAR"],["mor","eris","foe","abandoned her","ACOMAF"],
  ["nesta","gwyn","friend","Valkyrie sisters","ACOSF"],["nesta","emerie","friend","Valkyrie sisters","ACOSF"],["gwyn","azriel","friend","close bond","ACOSF"],["lucien","vassa","ally","her protector","ACOWAR"],
  ["vassa","koschei","foe","cursed by him","ACOWAR"],["nesta","hybern","foe","killed him","ACOWAR"],["feyre","hybern","foe","enemy","ACOMAF"],["lucien","azriel","foe","Elain","ACOSH"],
+ ["nyx","feyre","fam","son","ACOSF"],["nyx","rhys","fam","son","ACOSF"],["clotho","nesta","ally","library allies","ACOSF"],["clotho","gwyn","ally","her mentor","ACOSF"],["merrill","gwyn","ally","Gwyn assists her","ACOSF"],
+ ["roslin","gwyn","friend","fellow priestesses","ACOSF"],["deirdre","gwyn","friend","fellow priestesses","ACOSF"],["bryaxis","feyre","ally","freed to fight Hybern","ACOWAR"],["bryaxis","nyx","foe","attacks his Naming Day","ACOSH"],["bryaxis","nesta","foe","she drives it off","ACOSH"],["bryaxis","clotho","ally","given sanctuary","ACOSH"],
+ ["keir","mor","fam","father","ACOMAF"],["devlon","cassian","foe","old trainer, old grudges","ACOMAF"],["devlon","azriel","ally","trained him as a boy","ACOSH"],["nuala","cerridwen","fam","twins","ACOMAF"],["nuala","azriel","ally","his spy","ACOMAF"],["cerridwen","azriel","ally","his spy","ACOMAF"],
+ ["erebos","azriel","ally","his shadow","ACOSH"],["maxtus","azriel","fam","father","ACOSH"],["madja","feyre","ally","her healer","ACOSF"],["ressina","feyre","friend","art studio","ACOFAS"],
+ ["tarquin","cresseida","fam","cousins","ACOMAF"],["varian","cresseida","fam","siblings","ACOMAF"],["tarquin","feyre","foe","the stolen Book","ACOMAF"],["varian","amren","love","lovers","ACOWAR"],["kallias","viviane","love","mates","ACOWAR"],["viviane","mor","friend","old friends","ACOWAR"],
+ ["jurian","vassa","ally","her protector","ACOWAR"],["jurian","amarantha","foe","his old enemy","ACOTAR"],["briallyn","koschei","ally","allies","ACOSF"],["nesta","briallyn","foe","destroys her","ACOSF"],["alis","feyre","friend","looks out for her","ACOTAR"],["jesminda","lucien","love","his lost love","ACOTAR"],
+ ["weaver","koschei","fam","siblings","ACOSF"],["vallahanking","vallahanqueen","love","married","ACOSH"],["vallahanprince","vallahanqueen","fam","son","ACOSH"],["mor","vallahanking","ally","diplomacy","ACOSH"],["bernion","vizier","ally","Montesere delegates","ACOSH"],["mistress","vizier","ally","Montesere delegates","ACOSH"],
  ["bryce","hunt","love","mates","HOEAB"],["bryce","danika","friend","best friends","HOEAB"],["bryce","ruhn","fam","half-siblings","HOEAB"],["bryce","autumnking","fam","father","HOEAB"],["ruhn","autumnking","fam","father","HOEAB"],
  ["ruhn","lidia","love","partners","HOSAB"],["danika","sabine","fam","mother","HOEAB"],["danika","ithan","friend","pack","HOEAB"],["bryce","lehabah","friend","friends","HOEAB"],["bryce","jesiba","ally","her boss","HOEAB"],
  ["hunt","micah","foe","owned him","HOEAB"],["micah","danika","foe","killed her","HOEAB"],["bryce","tharion","friend","friends","HOSAB"],["bryce","ithan","friend","friends","HOEAB"],["hunt","apollion","fam","father","HOFAS"],
@@ -756,7 +929,7 @@ const WORLDS=[
 const COURTCOL={adarlan:"#7a2e2e",terrasen:"#2f6b4f",wendlyn:"#3f6f8f",eyllwe:"#b07a2a",south:"#c2643a",witches:"#4a4458",morath:"#2a2a33",lunathion:"#16857a",pangera:"#6b5a8f",avallen:"#5f8a7a",hel:"#7a2440",houses:"#9a7420",night:"#2c2457",spring:"#4f9a5a",summer:"#2b8db0",autumn:"#c4612a",winter:"#8fb7d6",day:"#d9a92e",dawn:"#e08aa0",hybern:"#6e2b2b",human:"#8b7b63",continent:"#5f6c8a",prison:"#3f3f46"};
 /* Office-holders who don't have a full character card */
 const OFF={nyx:["Nyx","ACOSF"],clotho:["Clotho","ACOSF"],keir:["Keir","ACOMAF"],devlon:["Lord Devlon","ACOMAF"],ladyautumn:["Lady of the Autumn Court","ACOWAR"],tarquin:["Tarquin","ACOMAF"],cresseida:["Cresseida","ACOMAF"],varian:["Varian","ACOMAF"],kallias:["Kallias","ACOWAR"],viviane:["Viviane","ACOWAR"],thesan:["Thesan","ACOWAR"],alis:["Alis","ACOTAR"],ianthe:["Ianthe","ACOMAF"],jurian:["Jurian","ACOMAF"],briallyn:["Queen Briallyn","ACOWAR"],vallahanking:["King of Vallahan","ACOSH"],vizier:["The Grand Vizier","ACOSH"],mistress:["Mistress of the Unseen","ACOSH"],bonecarver:["The Bone Carver","ACOMAF"],kingadarlan:["The King of Adarlan","TOG"],perrington:["Duke Perrington","TOG"],nesryn:["Nesryn Faliq","QOS"],khagan:["The Khagan","TOD"],rowanconsort:["Rowan Whitethorn","KOA"],riverqueen:["The River Queen","HOEAB"],cormac:["Prince Cormac","HOSAB"],ophion:["Ophion","HOSAB"]};
-const COURTG={celaena:"COM",feyre:"ACOMAF",nesta:"ACOWAR",elain:"ACOWAR"}; const COURTOF={feyre:"night",rhys:"night",nesta:"night",elain:"night",cassian:"night",azriel:"night",mor:"night",amren:"night",gwyn:"night",emerie:"night",tamlin:"spring",lucien:"autumn",eris:"autumn",beron:"autumn",helion:"day",amarantha:"hybern",hybern:"hybern",vassa:"human",koschei:"continent",
+const COURTG={celaena:"COM",feyre:"ACOMAF",nesta:"ACOWAR",elain:"ACOWAR"}; const COURTOF={nyx:"night",clotho:"night",merrill:"night",roslin:"night",deirdre:"night",bryaxis:"night",keir:"night",devlon:"night",nuala:"night",cerridwen:"night",erebos:"night",maxtus:"night",madja:"night",ressina:"night",tarquin:"summer",cresseida:"summer",varian:"summer",kallias:"winter",viviane:"winter",thesan:"dawn",jurian:"human",briallyn:"human",alis:"spring",jesminda:"autumn",bonecarver:"prison",vallahanking:"continent",vallahanqueen:"continent",vallahanprince:"continent",bernion:"continent",vizier:"continent",mistress:"continent",feyre:"night",rhys:"night",nesta:"night",elain:"night",cassian:"night",azriel:"night",mor:"night",amren:"night",gwyn:"night",emerie:"night",tamlin:"spring",lucien:"autumn",eris:"autumn",beron:"autumn",helion:"day",amarantha:"hybern",hybern:"hybern",vassa:"human",koschei:"continent",
  celaena:"terrasen",aedion:"terrasen",elide:"terrasen",chaol:"adarlan",dorian:"adarlan",arobynn:"adarlan",sam:"adarlan",lysandra:"adarlan",elena:"adarlan",nehemia:"eyllwe",yrene:"south",rowan:"wendlyn",lorcan:"wendlyn",maeve:"wendlyn",manon:"witches",erawan:"morath",
  bryce:"lunathion",hunt:"lunathion",danika:"lunathion",ruhn:"lunathion",ithan:"lunathion",tharion:"lunathion",lehabah:"lunathion",jesiba:"lunathion",sabine:"lunathion",micah:"lunathion",autumnking:"lunathion",lidia:"pangera",rigelus:"pangera",aidas:"hel",apollion:"hel",theia:"avallen"};
 /* Kingdoms of Erilea and realms of Midgard, in the same shape as the courts */
@@ -937,6 +1110,141 @@ const TIMELINE=[
 /* Release dates still to come (real-world) */
 const COMING=[["acotar","12 January 2027","A Court of Forgotten Melody","ACOTAR 7 · The Valkyrie Cycle, Movements II & III."],["acotar","Date TBA","ACOTAR 8","The Valkyrie Cycle, Movement IV."],["cc","Date TBA","Crescent City 4","Reportedly crosses over with ACOTAR."]];
 
+/* ============ ILLUSTRATED MAP ============
+   A fan-made picture of the three worlds, not to scale. Each world sits in its own sea, floating in the
+   multiverse; dashed arcs are the crossings between them. Pins stay as "?" until the reader starts that book.
+   Places: id, world, name, first book, x, y on a 900×770 board, label dx, dy, anchor, premise-safe description. */
+const MAPPLACES=[
+ ["pl-orynth","tog","Orynth","TOG",255,140,12,2,"start","Capital of the fallen kingdom of Terrasen, below the Staghorn Mountains."],
+ ["pl-ferian","tog","Ferian Gap","HOF",158,192,-12,2,"end","A pass in the White Fangs where the Ironteeth witches train."],
+ ["pl-rifthold","tog","Rifthold","TOG",245,252,12,4,"start","Adarlan's capital and home of the glass castle."],
+ ["pl-morath","tog","Morath","HOF",186,318,-12,4,"end","Duke Perrington's dark fortress in the south of Adarlan."],
+ ["pl-endovier","tog","Endovier","TOG",306,326,12,4,"start","The salt mines where Throne of Glass begins."],
+ ["pl-doranelle","tog","Doranelle","HOF",72,252,0,18,"middle","The Fae city in the mountains of Wendlyn, across the sea."],
+ ["pl-antica","tog","Antica","AB",238,438,12,4,"start","Capital of the southern continent and home of the Torre Cesme healers."],
+ ["pl-velaris","acotar","Velaris","ACOMAF",668,172,12,4,"start","The hidden City of Starlight in the Night Court."],
+ ["pl-prison","acotar","The Prison","ACOMAF",534,140,0,18,"middle","An island fortress for the oldest, deadliest beings."],
+ ["pl-hybern","acotar","Hybern","ACOMAF",512,214,0,18,"middle","The island kingdom across the sea to the west."],
+ ["pl-mountain","acotar","Under the Mountain","ACOTAR",672,238,12,4,"start","The court beneath the mountain at the heart of Prythian."],
+ ["pl-spring","acotar","Spring Court","ACOTAR",700,288,12,4,"start","Tamlin's court of eternal spring, just north of the Wall."],
+ ["pl-village","acotar","Feyre's village","ACOTAR",640,350,-12,4,"end","Where the Archeron sisters live, in the human lands south of the Wall."],
+ ["pl-continent","acotar","The Continent","ACOSF",842,304,0,18,"middle","Fae and human kingdoms across the sea: Vallahan, Rask, Montesere."],
+ ["pl-rift","cc","Northern Rift","HOEAB",420,500,12,4,"start","A tear between Midgard and Hel, guarded for thousands of years."],
+ ["pl-lunathion","cc","Lunathion","HOEAB",420,566,12,4,"start","Crescent City itself, in the territory of Valbara."],
+ ["pl-eternal","cc","Eternal City","HOSAB",560,612,12,4,"start","Seat of the Asteri, on the continent of Pangera."],
+ ["pl-avallen","cc","Avallen","HOSAB",398,690,-14,4,"end","The misty isle of the Fae."]
+].map(([id,w,name,b,x,y,dx,dy,a,d])=>({id,w,name,b,x,y,dx,dy,a,d}));
+const MPL=Object.fromEntries(MAPPLACES.map((p,i)=>[p.id,{...p,i}]));
+/* Where each book mainly happens (used in Recaps) */
+const BOOKPLACES={TOG:["pl-rifthold","pl-endovier"],COM:["pl-rifthold"],AB:["pl-rifthold","pl-antica","pl-endovier"],HOF:["pl-doranelle","pl-ferian","pl-rifthold"],
+ ACOTAR:["pl-village","pl-spring","pl-mountain"],QOS:["pl-rifthold","pl-ferian","pl-morath"],ACOMAF:["pl-velaris","pl-spring","pl-prison","pl-hybern"],EOS:["pl-orynth","pl-ferian","pl-morath"],
+ ACOWAR:["pl-spring","pl-velaris","pl-hybern"],TOD:["pl-antica"],ACOFAS:["pl-velaris"],KOA:["pl-orynth","pl-morath","pl-doranelle"],HOEAB:["pl-lunathion","pl-rift"],
+ ACOSF:["pl-velaris","pl-prison","pl-continent"],HOSAB:["pl-lunathion","pl-eternal","pl-avallen"],HOFAS:["pl-velaris","pl-prison","pl-lunathion","pl-eternal","pl-avallen"],ACOSH:["pl-velaris","pl-continent","pl-prison"]};
+const MAPCOL={tog:"#c9772f",acotar:"#7a5cc9",cc:"#139182"};
+/* opts: focus = Set of place ids to highlight (others fade); ungate = Set shown even if not reached; uid = unique id prefix */
+function illustratedMap(opts={}){
+ const U=opts.uid||"m",focus=opts.focus||null,ungate=opts.ungate||new Set();
+ let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const pk=(x,y,w)=>`<use href="#${U}pk" x="${(x-w/2).toFixed(1)}" y="${(y-w*.75).toFixed(1)}" width="${w}" height="${(w*.75).toFixed(1)}"/>`;
+ const tr=(x,y,h)=>`<use href="#${U}tr" x="${(x-h*.35).toFixed(1)}" y="${(y-h).toFixed(1)}" width="${(h*.7).toFixed(1)}" height="${h}"/>`;
+ let stars="";for(let i=0;i<220;i++){const x=rnd()*900,y=rnd()*770,r=rnd()*1.3+.3;stars+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(.25+rnd()*.6).toFixed(2)}"/>`}
+ // Erilea decor
+ let eM="";for(let i=0;i<9;i++)eM+=pk(206+i*14+(rnd()-.5)*6,118+(rnd()-.5)*6,18+rnd()*8);
+ for(let i=0;i<7;i++)eM+=pk(146+(rnd()-.5)*8,150+i*12,16+rnd()*7);
+ for(let i=0;i<5;i++)eM+=pk(168+i*11,300+(rnd()-.5)*5,14+rnd()*6);
+ for(let i=0;i<4;i++)eM+=pk(62+(rnd()-.5)*8,236+i*9,12+rnd()*5);
+ let eT="";[[292,168,14],[318,198,8],[205,215,8],[330,270,7],[210,362,6]].forEach(([cx,cy,n])=>{for(let i=0;i<n;i++)eT+=tr(cx+(rnd()-.5)*44,cy+(rnd()-.5)*24,9+rnd()*5)});
+ // Prythian decor
+ let pS="";for(let i=0;i<22;i++)pS+=`<circle cx="${(575+rnd()*190).toFixed(1)}" cy="${(135+rnd()*55).toFixed(1)}" r="${(rnd()*1.3+.4).toFixed(2)}" fill="#fff" opacity=".85"/>`;
+ let pM="";for(let i=0;i<6;i++)pM+=pk(612+i*12+(rnd()-.5)*4,128+(rnd()-.5)*5,15+rnd()*6);
+ let pT="";[[700,300,8],[610,268,6],[760,262,6]].forEach(([cx,cy,n])=>{for(let i=0;i<n;i++)pT+=tr(cx+(rnd()-.5)*40,cy+(rnd()-.5)*18,8+rnd()*4)});
+ const regs=REGIONS.map(r=>`<path d="${r.d}" fill="${COURTCOL[r.id]}" opacity="${r.id==="human"?.18:.42}" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`).join("");
+ const rlab=REGIONS.filter(r=>r.id!=="human"&&r.id!=="spring").map(r=>`<text class="reg-t" x="${r.lx}" y="${r.ly+(r.id==="night"?32:0)}" text-anchor="middle" style="font-size:17px">${esc(r.label.replace(" Court","").toUpperCase())}</text>`).join("");
+ // Midgard decor: city grid and skyline
+ let grid="";for(let i=0;i<6;i++)grid+=`<path d="M${340+i*22} 520 L${330+i*22} 640" stroke="#9cc7bd" stroke-width="1" opacity=".7"/><path d="M325 ${530+i*20} L470 ${522+i*20}" stroke="#9cc7bd" stroke-width="1" opacity=".7"/>`;
+ const sky=[[402,10],[409,18],[416,12],[423,24],[431,14],[438,20],[445,9]].map(([x,h])=>`<rect x="${x}" y="${580-h}" width="6" height="${h}" fill="#2f5f68"/>`).join("");
+ // crossings, gated
+ const xoE=!hideG("KOA+ACOMAF"),xoM=!hideG("HOSAB"),xoM2=!hideG("HOFAS+ACOSF");
+ const xo=`${xoE?`<path d="M408 168 C430 118 486 112 512 150" fill="none" stroke="#e9dcff" stroke-width="2.4" stroke-dasharray="7 6" opacity=".95"/><circle cx="460" cy="122" r="3.5" fill="#fff"/><text class="xo-t" x="460" y="106" text-anchor="middle">Aelin's glimpse · KoA</text>`:""}
+  ${xoM?`<path d="M532 452 C548 478 600 476 606 432" fill="none" stroke="#e9dcff" stroke-width="2.4" stroke-dasharray="7 6" opacity=".95"/><circle cx="570" cy="470" r="3.5" fill="#fff"/><text class="xo-t" x="640" y="488" text-anchor="start">${xoM2?"Bryce's crossing · HoSaB–HoFaS":"Bryce falls through · HoSaB"}</text>`:""}`;
+ const pins=MAPPLACES.map((p,i)=>{const hid=hideStart(p.b)&&!ungate.has(p.id)&&!SPK.has("pin-"+p.id),dim=focus&&!focus.has(p.id),c=hid?"#7a7690":MAPCOL[p.w];
+  return `<g class="pin${dim?" dim":""}" data-pl="${p.id}" tabindex="${dim?-1:0}" role="button" aria-label="${hid?"Hidden place, from a book you haven't reached":esc(p.name)}"><circle class="hit" cx="${p.x}" cy="${p.y-16}" r="20"/><path class="drop" fill="${c}" d="M${p.x} ${p.y} c-8 -11 -12 -16 -12 -22 a12 12 0 1 1 24 0 c0 6 -4 11 -12 22z"/><text x="${p.x}" y="${p.y-18}" text-anchor="middle" style="font-family:var(--mono);font-size:10px;fill:#fff;font-weight:600">${hid?"?":i+1}</text>${hid?"":`<text class="lab" x="${p.x+p.dx}" y="${p.y+p.dy}" text-anchor="${p.a}">${esc(p.name)}</text>`}</g>`}).join("");
+ return `<defs>
+  <symbol id="${U}pk" viewBox="0 0 40 30"><path d="M0 30 L20 0 L40 30Z" fill="#8f97a8"/><path d="M20 0 L40 30 L25 30 L23 14Z" fill="#6c7488"/><path d="M20 0 L13 10.5 L17 9 L20 12 L23 9 L27 10.5Z" fill="#fbfaf5"/></symbol>
+  <symbol id="${U}tr" viewBox="0 0 14 20"><path d="M7 0 L13 9 L10 9 L14 15 L0 15 L4 9 L1 9Z" fill="#4f7350"/><path d="M7 0 L13 9 L10 9 L14 15 L7 15Z" fill="#3e5e42"/><rect x="6" y="15" width="2" height="5" fill="#6b4f36"/></symbol>
+  <pattern id="${U}wv" width="36" height="14" patternUnits="userSpaceOnUse"><path d="M0 9 q4.5 -4.5 9 0 t9 0" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.2" fill="none"/></pattern>
+  <radialGradient id="${U}seaE"><stop offset=".7" stop-color="#8fb4c4"/><stop offset="1" stop-color="#6f93a8"/></radialGradient>
+  <radialGradient id="${U}seaP"><stop offset=".7" stop-color="#8c97c9"/><stop offset="1" stop-color="#6a6fae"/></radialGradient>
+  <radialGradient id="${U}seaM"><stop offset=".7" stop-color="#7fb9b8"/><stop offset="1" stop-color="#5a9696"/></radialGradient>
+  <radialGradient id="${U}hel"><stop offset="0" stop-color="#e0606f"/><stop offset="1" stop-color="#5a1424"/></radialGradient>
+  <clipPath id="${U}cE"><circle cx="230" cy="255" r="205"/></clipPath>
+  <clipPath id="${U}cP"><circle cx="680" cy="250" r="200"/></clipPath>
+  <clipPath id="${U}cM"><circle cx="455" cy="585" r="165"/></clipPath>
+ </defs>
+ <rect width="900" height="770" fill="#14112c"/>${stars}
+ <circle cx="230" cy="255" r="213" fill="none" stroke="${MAPCOL.tog}" stroke-opacity=".35" stroke-width="10"/>
+ <circle cx="680" cy="250" r="208" fill="none" stroke="${MAPCOL.acotar}" stroke-opacity=".4" stroke-width="10"/>
+ <circle cx="455" cy="585" r="173" fill="none" stroke="${MAPCOL.cc}" stroke-opacity=".4" stroke-width="10"/>
+ <g clip-path="url(#${U}cE)"><circle cx="230" cy="255" r="205" fill="url(#${U}seaE)"/><rect x="20" y="40" width="420" height="430" fill="url(#${U}wv)"/>
+  <path d="M120 120 L170 95 L240 88 L300 100 L345 130 L360 175 L350 220 L372 260 L355 300 L330 340 L300 372 L255 390 L210 380 L175 352 L150 315 L130 280 L140 240 L118 205 L128 165 Z" fill="#e8dfc2" stroke="#8a7f5e" stroke-width="1.5"/>
+  <path d="M42 230 L70 206 L96 228 L92 276 L70 300 L44 286 L36 256 Z" fill="#e3dcc0" stroke="#8a7f5e" stroke-width="1.5"/>
+  <path d="M110 428 L190 412 L272 416 L346 428 L370 480 L90 480 Z" fill="#ecd7a6" stroke="#8a7f5e" stroke-width="1.5"/>
+  <path d="M245 252 C270 270 300 268 330 250 S360 230 372 228" stroke="#7fb1cc" stroke-width="2.5" fill="none"/>
+  ${eT}${eM}
+  <g transform="translate(238 236)"><path d="M0 16 L3 2 L6 16 M7 16 L11 -4 L15 16 M16 16 L19 4 L22 16" fill="#cfe9f5" stroke="#5f8fa8" stroke-width="1"/></g>
+  <g transform="translate(178 304)"><path d="M0 14 L0 2 L4 -2 L8 2 L8 14 Z M10 14 L10 -2 L14 -6 L18 -2 L18 14 Z" fill="#3b3346"/></g>
+  <g transform="translate(298 312)"><path d="M0 12 L8 2 L16 12 Z" fill="#fff" stroke="#9a9384"/><path d="M5 12 L8 7 L11 12" fill="#9a9384"/></g>
+  <g transform="translate(226 426)"><path d="M0 12 A6 6 0 0 1 12 12 Z M14 12 A8 8 0 0 1 30 12 Z" fill="#d9b067"/><rect x="0" y="12" width="30" height="3" fill="#b88a4a"/></g>
+  <text class="reg-t" x="222" y="170" text-anchor="middle">TERRASEN</text><text class="reg-t" x="270" y="292" text-anchor="middle">ADARLAN</text>${hideStart("HOF")?"":`<text class="reg-t" x="74" y="318" text-anchor="middle">WENDLYN</text>`}
+ </g>
+ <g clip-path="url(#${U}cP)"><circle cx="680" cy="250" r="200" fill="url(#${U}seaP)"/><rect x="470" y="40" width="420" height="420" fill="url(#${U}wv)"/>
+  <g transform="translate(476 109) scale(.6)">
+   <path d="M150 40 L460 30 L520 90 L570 120 L560 215 L575 300 L560 330 L560 440 L90 440 L105 350 L120 280 L100 190 L140 110 Z" fill="#ebe5f3" stroke="#6f6890" stroke-width="2.5"/>
+   ${regs}
+   <path d="M20 140 L80 110 L95 170 L60 230 L18 210 Z" fill="#e4d9e0" stroke="#6f6890" stroke-width="2.5"/>
+   <path d="M70 40 L110 34 L118 70 L80 76 Z" fill="#c9c3d6" stroke="#6f6890" stroke-width="2.5"/>
+   <path d="M600 250 L670 230 L700 440 L605 440 Z" fill="#e3e6ef" stroke="#6f6890" stroke-width="2.5"/>
+   <path d="M90 352 L560 322" stroke="#a33f32" stroke-width="4" stroke-dasharray="10 7" fill="none"/>
+   ${rlab}
+  </g>
+  ${pS}${pM}${pT}
+  <g transform="translate(663 226)"><path d="M0 16 L9 0 L18 16Z" fill="#6c6480"/><path d="M9 0 L18 16 L12 16Z" fill="#4e4762"/></g>
+  <text class="reg-t" x="640" y="370" text-anchor="middle">HUMAN LANDS</text>
+ </g>
+ <g clip-path="url(#${U}cM)"><circle cx="455" cy="585" r="165" fill="url(#${U}seaM)"/><rect x="285" y="415" width="340" height="340" fill="url(#${U}wv)"/>
+  <path d="M330 520 L380 490 L440 485 L480 510 L470 560 L440 600 L400 640 L360 650 L325 615 L315 565 Z" fill="#dfe9e2" stroke="#4f7a72" stroke-width="1.5"/>
+  <path d="M500 540 L560 515 L610 530 L620 590 L600 650 L560 690 L510 680 L490 630 Z" fill="#e4e2d4" stroke="#4f7a72" stroke-width="1.5"/>
+  <ellipse cx="398" cy="690" rx="24" ry="12" fill="#d6e4df" stroke="#4f7a72" stroke-width="1.5"/><ellipse cx="398" cy="690" rx="30" ry="16" fill="#fff" opacity=".35"/>
+  ${grid}${sky}
+  <path d="M398 498 L408 492 L414 500 L424 493 L432 499 L442 494" stroke="#ff8fb0" stroke-width="5" fill="none" opacity=".55"/><path d="M398 498 L408 492 L414 500 L424 493 L432 499 L442 494" stroke="#fff" stroke-width="1.5" fill="none"/>
+  <g transform="translate(552 590)"><path d="M0 18 L4 4 L8 18 M10 18 L15 -6 L20 18 M22 18 L26 6 L30 18" fill="#f2f0ff" stroke="#8c86b8" stroke-width="1"/></g>
+  <text class="reg-t" x="395" y="626" text-anchor="middle">VALBARA</text><text class="reg-t" x="560" y="668" text-anchor="middle">PANGERA</text>
+ </g>
+ <circle cx="300" cy="470" r="17" fill="url(#${U}hel)"/><path d="M314 476 C340 490 370 498 396 498" stroke="#e0606f" stroke-width="1.5" stroke-dasharray="3 4" fill="none" opacity=".8"/>
+ <text class="note-t" x="300" y="502" text-anchor="middle">Hel</text>
+ <text class="wt" x="230" y="30" text-anchor="middle">ERILEA</text><text class="ws" x="160" y="30" text-anchor="end">Throne of Glass</text>
+ <text class="wt" x="640" y="28" text-anchor="middle">PRYTHIAN</text><text class="ws" x="722" y="28" text-anchor="start">A Court of Thorns and Roses</text>
+ <text class="wt" x="455" y="764" text-anchor="middle">MIDGARD</text><text class="ws" x="526" y="764" text-anchor="start">Crescent City</text>
+ ${xo}
+ ${pins}
+ <g transform="translate(860 712)"><circle r="20" fill="#f3ecd6" stroke="#8a8a6a"/><path d="M0 -16 L4.5 0 L0 16 L-4.5 0Z" fill="#22374f"/><path d="M0 -16 L4.5 0 L-4.5 0Z" fill="#b8436b"/></g>`}
+const MAPVB="0 0 900 770";
+function mapPlacesList(focusWorld){
+ return ["tog","acotar","cc"].filter(w=>!focusWorld||w===focusWorld).map(w=>`<div class="place-h">${sw(w)}${esc(SERIES[w].world)} · ${esc(SERIES[w].short)}</div>`+MAPPLACES.map((p,i)=>[p,i]).filter(([p])=>p.w===w).map(([p,i])=>{const hid=hideStart(p.b);
+  return `<button class="place" id="${p.id}" data-pl="${p.id}"><span class="n" style="background:${hid?"#7a7690":MAPCOL[p.w]}">${hid?"?":i+1}</span>${sp(hid,"pin-"+p.id,`<b>${esc(p.name)}</b>`)}<span class="pd">${sp(hid,"pind-"+p.id,esc(p.d))}</span></button>`}).join("")).join("")}
+function mapBlock(focusWorld){
+ const focus=focusWorld?new Set(MAPPLACES.filter(p=>p.w===focusWorld).map(p=>p.id)):null;
+ return `<div class="mapwrap"><div><div class="mapsvg imap"><svg viewBox="${MAPVB}" role="img" aria-label="Illustrated map of the Maasverse: Erilea, Prythian and Midgard">${illustratedMap({uid:"wm",focus})}</svg></div>
+  <p class="map-hint">Tap a pin or a place to find it. Places from books you haven't reached show as “?”. ${focusWorld?`<button class="lnk" data-ww="all">See all three worlds</button>`:""}</p></div>
+  <div class="places">${mapPlacesList(focusWorld)}</div></div>
+  <p class="note" style="margin-top:12px">Fan-made illustrated map, not to scale and not the official maps. The three worlds are separate; the dashed arcs show the crossings between them once you've read those books.</p>`}
+/* On narrow screens the map scrolls sideways: start it centred on the given places */
+function centreMap(wm,ids){if(!wm||!ids.length||wm.scrollWidth<=wm.clientWidth)return;const xs=ids.map(id=>MPL[id].x),mid=(Math.min(...xs)+Math.max(...xs))/2;wm.scrollLeft=Math.max(0,mid/900*wm.scrollWidth-wm.clientWidth/2)}
+let placeSel=null;
+function selectPlace(id){placeSel=id;document.querySelectorAll("[data-pl]").forEach(n=>n.classList.toggle("on",n.dataset.pl===id))}
+function bindMap(root){root.querySelectorAll("[data-pl]").forEach(n=>{const act=()=>{selectPlace(n.dataset.pl);const li=document.getElementById(n.dataset.pl);if(n.tagName!=="BUTTON"&&li)li.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+ n.addEventListener("click",act);if(n.tagName!=="BUTTON")n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act()}})});if(placeSel)selectPlace(placeSel)}
+
 /* ============ RECAPS (my own summaries) ============ */
 const RECAPS={
  TOG:{start:"Celaena Sardothien, 18, is a year into a death sentence in the salt mines of Endovier. Crown Prince Dorian Havilliard offers a deal: be his champion in a contest to become the King of Adarlan's Champion. Win, serve the king for four years, then go free.",
@@ -1035,16 +1343,25 @@ const C=Object.fromEntries(CHARS.map(c=>[c.id,c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ============ SPOILER SHIELD ============
-   Progress is per series: P.tog = number of Throne of Glass books finished (0-8), and so on.
+   Readers tick the books they've read; everything else is gated on that list (see READS below).
    Items from a book you haven't started are blurred. Twists stay blurred until their book is finished.
    Crossover gates ("HOFAS+ACOSF") need every listed book finished. */
-let P=store.get("maasSpoiler",null);
-const firstVisit=P===null;
-if(!P||typeof P!=="object")P={tog:0,acotar:0,cc:0};
+/* Readers tick the books they've read. READS holds book codes, saved under "maasReadBooks".
+   fin(c): that book is ticked. started(c): ticked, or it's the first unticked book in its series (the one
+   you're reading next), so its premise and first-appearing characters show. */
+const READS=new Set();
+let spSet=false;
+(()=>{const v=store.get("maasReadBooks",null);
+ if(Array.isArray(v)){v.forEach(c=>{if(BK[c])READS.add(c)});spSet=true;return}
+ /* earlier visitors chose "finished N books" per series: tick those books */
+ const L=store.get("maasSpoiler",null);
+ if(L&&typeof L==="object"){BOOKLIST.forEach(b=>{if((L[b.s]||0)>=b.n)READS.add(b.c)});spSet=true;saveReads()}})();
+function saveReads(){store.set("maasReadBooks",BOOKLIST.filter(b=>READS.has(b.c)).map(b=>b.c))}
+const firstVisit=!spSet;
 const SPK=new Set();
-const ALL=()=>P.tog>=NSER.tog&&P.acotar>=NSER.acotar&&P.cc>=NSER.cc;
-const fin=c=>{const b=BK[c];return !b||(P[b.s]||0)>=b.n};
-const started=c=>{const b=BK[c];return !b||(P[b.s]||0)>=b.n-1};
+const ALL=()=>BOOKLIST.every(b=>READS.has(b.c));
+const fin=c=>!BK[c]||READS.has(c);
+const started=c=>{const b=BK[c];if(!b||READS.has(c))return true;const nx=BOOKLIST.find(x=>x.s===b.s&&!READS.has(x.c));return !!nx&&nx.c===c};
 const gateOK=g=>!g||String(g).split("+").every(fin);
 const hideG=g=>!ALL()&&!gateOK(g);
 const hideStart=c=>!ALL()&&!started(c);
@@ -1063,29 +1380,32 @@ function charLink(id){return C[id]?`<button class="lnk" data-go="char:${id}">${e
 const WOPTS=[["all","All worlds"],["tog","Erilea"],["acotar","Prythian"],["cc","Midgard"]];
 const wChips=(cur,attr,extra)=>[...WOPTS,...(extra||[])].map(([k,l])=>`<button class="chip" data-${attr}="${k}" aria-pressed="${cur===k}">${k!=="all"?sw(k):""}${esc(l)}</button>`).join("");
 
-/* spoiler dialog: one block of choices per series */
-function spOpts(){let h="";
- ["tog","acotar","cc"].forEach(s=>{const S=SERIES[s],bs=BOOKLIST.filter(b=>b.s===s);
-  h+=`<p class="opt-h">${sw(s)}${esc(S.name)} · ${esc(S.world)}</p>`;
-  bs.forEach((b,i)=>{h+=`<button type="button" style="--wc:${S.col}" data-ser="${s}" data-lv="${i}"><b>${i===0?"New to this series, or reading ":"Reading "}${esc(b.title)}</b><span>${i===0?"Hide everything from "+esc(S.name):"Finished "+esc(bs[i-1].title)}</span></button>`});
-  h+=`<button type="button" style="--wc:${S.col}" data-ser="${s}" data-lv="${bs.length}"><b>Finished ${esc(bs[bs.length-1].title)}</b><span>Show all of ${esc(S.name)}</span></button>`});
- $("#spd-opts").innerHTML=h;markOpts()}
-function markOpts(){document.querySelectorAll("#spd-opts [data-ser]").forEach(b=>b.classList.toggle("cur",+b.dataset.lv===(P[b.dataset.ser]||0)))}
-const pLab=s=>{const bs=BOOKLIST.filter(b=>b.s===s),v=P[s]||0;return v>=bs.length?"all read":v===0?"not started":"reading "+bs[v].abbr};
-function spStrip(){$("#sp-strip").innerHTML=ALL()?`<span>Spoilers: <b>Showing everything</b></span><button class="lnk" data-open-sp>Change</button>`:`<span>Spoilers: <b>ToG ${pLab("tog")}</b> · <b>ACOTAR ${pLab("acotar")}</b> · <b>Crescent City ${pLab("cc")}</b>. Blurred items come from books you haven't finished. Tap one to peek.</span><button class="lnk" data-open-sp>Change</button>`}
+/* spoiler pop-up: a checklist of every book, grouped by world */
+function spOpts(){
+ $("#spd-opts").innerHTML=`<div class="sp-quick"><button type="button" class="chip" data-sp-all>I've read them all</button><button type="button" class="chip" data-sp-none>Clear all</button></div>`+
+  ["tog","acotar","cc"].map(k=>`<fieldset class="sp-ser" style="--wc:${SERCOL[k]}"><legend><span class="sw-n">${sw(k)}${esc(SERIES[k].name)}</span> <small>${esc(SERIES[k].world)}</small><button type="button" class="lnk" data-sp-ser="${k}">Tick series</button></legend>${BOOKLIST.filter(b=>b.s===k).map(b=>`<label class="sp-bk"><input type="checkbox" id="spb-${b.c}" value="${b.c}"${READS.has(b.c)?" checked":""}><span class="mini">${coverHTML(b)}</span><span><b>${esc(b.title)}</b><small>Book ${b.n} · ${b.year} · read ${ord(BIDX[b.c]+1)} overall</small></span></label>`).join("")}</fieldset>`).join("");
+ spCount()}
+const MAXL=BOOKLIST.length;
+function spCount(){const n=document.querySelectorAll("#spd-opts input:checked").length;$("#spd-count").textContent=n===MAXL?`All ${MAXL} ticked: nothing will be blurred`:n?`${n} of ${MAXL} ticked`:"Nothing ticked: spoilers from every book are blurred"}
+const serRead=s=>{const bs=BOOKLIST.filter(b=>b.s===s),n=bs.filter(b=>READS.has(b.c)).length;return n===bs.length?"all read":n?`${n} of ${bs.length} read`:"none read"};
+function spStrip(){$("#sp-strip").innerHTML=ALL()?`<span>Spoilers: <b>Showing everything</b></span><button class="lnk" data-open-sp>Change</button>`:`<span>Spoilers: <b>ToG ${serRead("tog")}</b> · <b>ACOTAR ${serRead("acotar")}</b> · <b>Crescent City ${serRead("cc")}</b>. Blurred items come from books you haven't ticked. Tap one to peek.</span><button class="lnk" data-open-sp>Change</button>`}
 document.addEventListener("click",e=>{const el=e.target.closest(".sp-hidden");if(!el)return;e.preventDefault();e.stopPropagation();
  const k=el.dataset.spk;SPK.add(k);el.classList.remove("sp-hidden");el.querySelectorAll(".sp-hidden").forEach(c=>{SPK.add(c.dataset.spk);c.classList.remove("sp-hidden")});
  document.querySelectorAll(`[data-sp-for="${k}"]`).forEach(n=>n.remove())},true);
 document.addEventListener("click",e=>{const r=e.target.closest("[data-reveal]");if(!r)return;const t=document.querySelector(`[data-spk="${r.dataset.reveal}"]`);if(t)t.click()});
 const spd=document.getElementById("spd");
-function openSp(){markOpts();if(typeof spd.showModal==="function")spd.showModal();else spd.setAttribute("open","")}
+function openSp(){spOpts();if(typeof spd.showModal==="function")spd.showModal();else spd.setAttribute("open","")}
 function closeSp(){if(spd.open){typeof spd.close==="function"?spd.close():spd.removeAttribute("open")}}
-function applySp(){store.set("maasSpoiler",P);SPK.clear();spStrip();show(current)}
+function applySp(){READS.clear();document.querySelectorAll("#spd-opts input:checked").forEach(x=>READS.add(x.value));spSet=true;saveReads();SPK.clear();closeSp();spStrip();show(current)}
 document.addEventListener("click",e=>{if(e.target.closest("#sp-open,[data-open-sp]"))openSp()});
-document.getElementById("spd-opts").addEventListener("click",e=>{const b=e.target.closest("[data-ser]");if(!b)return;P[b.dataset.ser]=+b.dataset.lv;markOpts();applySp()});
-document.getElementById("sp-all").addEventListener("click",()=>{P={...NSER};markOpts();applySp();closeSp()});
-document.getElementById("sp-done").addEventListener("click",()=>{applySp();closeSp()});
-spd.addEventListener("close",()=>store.set("maasSpoiler",P));
+document.getElementById("spd-opts").addEventListener("change",spCount);
+document.getElementById("spd-opts").addEventListener("click",e=>{const set=(sel,on)=>{document.querySelectorAll(sel).forEach(x=>x.checked=on);spCount()};
+ if(e.target.closest("[data-sp-all]"))set("#spd-opts input",true);
+ else if(e.target.closest("[data-sp-none]"))set("#spd-opts input",false);
+ else{const b=e.target.closest("[data-sp-ser]");if(b){const k=b.dataset.spSer,boxes=BOOKLIST.filter(x=>x.s===k).map(x=>document.getElementById("spb-"+x.c)).filter(Boolean);const on=!boxes.every(x=>x.checked);boxes.forEach(x=>x.checked=on);spCount()}}});
+document.getElementById("spd-save").addEventListener("click",applySp);
+/* Escape on the very first visit saves "nothing read" so the pop-up doesn't keep coming back */
+spd.addEventListener("cancel",e=>{if(!spSet){e.preventDefault();applySp()}});
 
 /* ============ AFFILIATE SETTINGS ============
    Paste your Amazon Associates tracking ID between the quotes (e.g. "readersatlas-22").
@@ -1125,6 +1445,7 @@ function go(ref){const i=ref.indexOf(":"),k=ref.slice(0,i),id=ref.slice(i+1);
  else if(k==="fam"){famFocus=id;show("family")}
  else if(k==="map"){mapFocus=id;mapState.w="all";show("map")}
  else if(k==="court"){worldW=realmWorld(id)||"acotar";courtQ="";show("world",()=>flash(document.getElementById("ct-"+id)))}
+ else if(k==="place"){const w=MPL[id]?.w;worldW=w||"all";show("world",()=>{selectPlace(id);flash(document.getElementById(id))})}
  else if(k==="xo"){mapState.w="all";mapState.st="all";show("map",()=>flash(document.getElementById(id)))}}
 
 /* ============ BOOK GUIDE ============ */
@@ -1184,6 +1505,17 @@ function buildPoster(){const cv=document.getElementById("poster-cv");if(!cv||cv.
  drawPoster(cv,sel,imgs);
  BOOKLIST.filter(b=>sel==="all"||b.s===sel).forEach(b=>posterImg(b).then(img=>{if(img){imgs[b.c]=img;if(document.getElementById("poster-cv")===cv)drawPoster(cv,sel,imgs)}}));
  if(document.fonts)document.fonts.ready.then(()=>{if(document.getElementById("poster-cv")===cv)drawPoster(cv,sel,imgs)})}
+/* Welcome banner (same pattern as the Maple Hills guide). One cover per world; premise-only text. */
+function heroHTML(){
+ const picks=["TOG","ACOTAR","HOEAB"];
+ const cov=picks.map((c,i)=>`<button class="hero-cv hc${i}" data-go="book:${c}" aria-label="${esc(BK[c].title)}">${coverHTML(BK[c])}</button>`).join("");
+ return`<section class="hero" aria-label="Welcome"><div class="hero-txt"><p class="eyebrow">Sarah J. Maas · a fan companion</p><h2 class="hero-h">Welcome to the <span>Maasverse</span></h2>
+ <p>Three series, three worlds, one multiverse. An assassin in Erilea, a huntress in Prythian and a half-Fae party girl in Crescent City, and the doorways that link them. Books, cast, worlds, recaps and every crossover, all spoiler-safe.</p>
+ <div class="hero-w"><span><i style="background:${MAPCOL.tog}"></i>Erilea · Throne of Glass</span><span><i style="background:${MAPCOL.acotar}"></i>Prythian · ACOTAR</span><span><i style="background:${MAPCOL.cc}"></i>Midgard · Crescent City</span></div>
+ <div class="stats"><span><b>${BOOKLIST.length}</b> books</span><span><b>${UPCOMING.length}</b> coming</span><span><b>${CHARS.length}</b> characters</span><span><b>${ALLREALMS.length}</b> courts &amp; kingdoms</span></div>
+ <div class="hero-act"><button class="buybtn" data-go="book:TOG">Start with Throne of Glass</button><button class="buybtn ghost" data-tab-go="characters">Meet the cast</button><button class="buybtn ghost" data-tab-go="recaps">Catch me up</button></div></div>
+ <div class="hero-covers">${cov}</div></section>`}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tab-go]");if(t)show(t.dataset.tabGo)});
 let bookSer=store.get("maasBookSer","all");
 function renderBooks(){
  const v=$("#view");store.set("maasBookSer",bookSer);
@@ -1198,7 +1530,7 @@ function renderBooks(){
   <div class="news"><span class="when">Coming · TBA</span><b>ACOTAR 8 and Crescent City 4</b><span>The final movement, and a Crescent City book that reportedly crosses into Prythian.</span></div></div>`;
  const groups=["tog","acotar","cc"].filter(inSer);
  const serChips=[["all","All three series"],["tog","Throne of Glass"],["acotar","ACOTAR"],["cc","Crescent City"]].map(([k,l])=>`<button class="chip" data-bs="${k}" aria-pressed="${bookSer===k}">${k!=="all"?sw(k):""}${esc(l)}</button>`).join("");
- v.innerHTML=`<p class="eyebrow">Start here</p><h2>Book Guide</h2>
+ v.innerHTML=`${heroHTML()}<p class="eyebrow">Start here</p><h2>Book Guide</h2>
  <p class="lede">Three series in three worlds that turn out to share one multiverse. Each series stands on its own, but reading in publication order, interleaved like this, lands every crossover the way Maas wrote it. Premises only here; full plots live in Recaps.</p>
  <p class="note"><b>Work in progress.</b> The Maasverse is still being built, and new details, characters and recaps are being added. If you spot something that needs fixing, message me on Instagram at @readers.atlas.</p>
  ${news}
@@ -1317,30 +1649,33 @@ function renderWorld(){
  const eras=ERAS.filter(e=>inW(e.w)).map((e,i)=>`<div class="era" style="border-left-color:${SERCOL[e.w]}"><div class="when">${sw(e.w)}${esc(e.when)}</div><h3>${esc(e.t)}</h3>${sp(hideG(e.g),"era-"+i,`<p style="margin:2px 0 0;color:var(--muted)">${esc(e.d)}</p>`,"div")}</div>`).join("");
  const tl=TIMELINE.map((x,i)=>[x,i]).filter(([x])=>inW(x[0])).map(([[w,when,t,d,g,bk],i])=>{const hid=bk?hideStart(bk):hideG(g);const yr=bk?` <span class="pill p-dead" style="margin-left:4px">Read ${ord(BIDX[bk]+1)} · ${BK[bk].year}</span>`:"";return`<li id="tl-${i}" class="${bk?"bk":""}" style="--wc:${SERCOL[w]}"><div class="when">${sw(w)}${esc(when)}</div>${sp(hid,"tl-"+i,`<b>${bk?`<button class="lnk" data-go="book:${bk}" style="font-weight:700;text-decoration:none">${esc(t)}</button>`:esc(t)}${yr}</b><p>${esc(d)}</p>`,"div")}</li>`}).join("");
  const coming=COMING.filter(([w])=>inW(w)).map(([w,when,t,d])=>`<li class="bk" style="--wc:${SERCOL[w]};opacity:.8"><div class="when">${sw(w)}${esc(when)}</div><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join("");
- const jumps=[one&&["realms-h",REALMHEAD[one][0]],["eras-h","Eras"],["tl-h","Timeline"]].filter(Boolean).map(([id,l])=>`<button class="lnk" data-jump="${id}">${esc(l)}</button>`).join(" · ");
+ const jumps=[["map-h","Map"],one&&["realms-h",REALMHEAD[one][0]],["eras-h","Eras"],["tl-h","Timeline"]].filter(Boolean).map(([id,l])=>`<button class="lnk" data-jump="${id}">${esc(l)}</button>`).join(" · ");
  let top;
  if(one){
   top=`<p class="links" style="margin:0 0 10px"><button class="lnk" data-ww="all">← All three worlds</button></p>
   <div class="grid wide" id="worlds-h">${worldCard(W1,true)}</div>
+  <h3 class="sec-h" id="map-h">Map of ${esc(W1.name)}</h3>${mapBlock(one)}
   <h3 class="sec-h" id="realms-h">${esc(REALMHEAD[one][0])}</h3>
   <p class="lede">${esc(REALMHEAD[one][1])}</p>
   ${one==="acotar"?prythianMap():""}
   <div class="controls"><input type="search" id="kq" placeholder="Search places, positions, people…" value="${esc(courtQ)}" aria-label="Search ${esc(REALMHEAD[one][0])}"><span class="count" id="kcount"></span></div>
   <div id="klist"></div>`;
  } else {
-  top=`${orbs()}<h3 class="sec-h" id="worlds-h">The three worlds</h3><p class="lede">Open a world to see its ${"kingdoms, courts and cities"}, who rules them, and how the war reaches each one.</p><div class="grid wide">${WORLDS.map(t=>worldCard(t,false)).join("")}</div>`;
+  top=`<h3 class="sec-h" id="map-h" style="margin-top:0">The Maasverse map</h3>${mapBlock(null)}<h3 class="sec-h" id="worlds-h">The three worlds</h3><p class="lede">Open a world to see its ${"kingdoms, courts and cities"}, who rules them, and how the war reaches each one.</p><div class="grid wide">${WORLDS.map(t=>worldCard(t,false)).join("")}</div>`;
  }
  v.innerHTML=`<p class="eyebrow">Where and when</p><h2>${one?esc(W1.name):"Worlds &amp; Timeline"}</h2>
  <p class="lede">${one?`The world of ${esc(W1.hub)}: its ${esc(REALMHEAD[one][0].split(" of ")[0].toLowerCase())}, its eras and its timeline.`:"The three worlds, the great eras of each world's history, and one timeline that braids all three series together in story order."}</p>
  <div class="controls" role="group" aria-label="Choose a world">${wChips(worldW,"ww",[["x","Crossovers"]])}</div>
  <p class="subnav">Jump to: ${jumps}</p>
- ${worldW==="x"?orbs():top}
+ ${worldW==="x"?`<h3 class="sec-h" id="map-h" style="margin-top:0">The Maasverse map</h3>${mapBlock(null)}`:top}
  <h3 class="sec-h" id="eras-h">The eras</h3><div class="eras">${eras}</div>
  <h3 class="sec-h" id="tl-h">Timeline</h3>
  <p class="note">In story order, oldest first. Filled dots are books. Each world keeps its own calendar, so they're lined up using the crossovers between the series.</p>
  <ol class="tl">${tl}</ol>
  ${coming?`<h3 class="sec-h">Still to come</h3><ol class="tl">${coming}</ol>`:""}`;
  v.querySelectorAll("[data-ww]").forEach(b=>b.addEventListener("click",()=>{worldW=b.dataset.ww;courtQ="";renderWorld();window.scrollTo({top:0})}));
+ bindMap(v);
+ if(one)centreMap(v.querySelector(".imap"),MAPPLACES.filter(p=>p.w===one).map(p=>p.id));
  v.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>{worldW=b.dataset.open;courtQ="";renderWorld();window.scrollTo({top:0})}));
  v.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.jump)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})));
  if(one){
@@ -1358,23 +1693,36 @@ function renderWorld(){
 let recapBook=store.get("maasRecap","TOG"),recapW="all";
 function renderRecaps(){
  const v=$("#view");if(!RECAPS[recapBook])recapBook="TOG";store.set("maasRecap",recapBook);
- const b=BK[recapBook],r=RECAPS[b.c],idx=BIDX[b.c],key="rc-"+b.c;
- const body=`<p class="eyebrow">${esc(SERIES[b.s].name)} ${b.n} · ${esc(SERIES[b.s].world)} · ${b.year}</p><h3>${esc(b.title)}</h3>
-  <h4>Where it starts</h4><p>${esc(r.start)}</p>
+ const b=BK[recapBook],r=RECAPS[b.c],idx=BIDX[b.c],key="rc-"+b.c,hid=hideG(b.c);
+ const inW=x=>recapW==="all"||x.s===recapW;
+ const pool=BOOKLIST.filter(inW),pi=pool.findIndex(x=>x.c===b.c),prev=pool[pi-1],next=pool[pi+1];
+ const opts=["tog","acotar","cc"].filter(s=>recapW==="all"||recapW===s).map(s=>`<optgroup label="${esc(SERIES[s].world)} · ${esc(SERIES[s].name)}">${BOOKLIST.filter(x=>x.s===s).map(x=>`<option value="${x.c}"${x.c===b.c?" selected":""}>${esc(x.title)} (${x.year})</option>`).join("")}</optgroup>`).join("");
+ const places=(BOOKPLACES[b.c]||[]).filter(id=>MPL[id]);
+ const where=places.length?`<div class="rc-where"><h4>Where it happens</h4><div class="mapsvg imap"><svg viewBox="${MAPVB}" role="img" aria-label="Map of the places in ${esc(b.title)}">${illustratedMap({uid:"rm",focus:new Set(places),ungate:new Set(places)})}</svg></div>
+  <div class="chips2">${places.map(id=>`<button type="button" data-goplace="${id}">${MPL[id].i+1}. ${esc(MPL[id].name)}</button>`).join("")}</div></div>`:"";
+ const head=`<div class="bk-head">${coverHTML(b)}<div><p class="eyebrow">Read ${ord(idx+1)} · ${esc(SERIES[b.s].name)} ${b.n} · ${esc(SERIES[b.s].world)} · ${b.year}</p><h3>${esc(b.title)}</h3><p class="trope">${esc(b.trope)}</p></div></div>`;
+ const body=`<h4>Where it starts</h4><p>${esc(r.start)}</p>
   <h4>What happens</h4><ul>${r.events.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>
   <h4>How it ends</h4><p>${esc(r.end)}</p>
-  <div class="remember"><h4>Remember this going into the next book</h4><ul>${r.remember.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`;
- const hid=hideG(b.c);
- const rows=["tog","acotar","cc"].filter(s=>recapW==="all"||recapW===s).map(s=>`<div class="rc-row"><span class="rc-s">${sw(s)}${esc(SERIES[s].world)} · ${esc(SERIES[s].short)}</span>${BOOKLIST.filter(x=>x.s===s).map(x=>`<button class="chip" data-rb="${x.c}" aria-pressed="${x.c===b.c}">${esc(x.abbr)}</button>`).join("")}</div>`).join("");
+  <div class="remember"><h4>Remember this going into the next book</h4><ul>${r.remember.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>${where}`;
  v.innerHTML=`<p class="eyebrow">Previously, in the Maasverse…</p><h2>Book Recaps</h2>
  <p class="lede">Full-spoiler summaries for when the next release is a year away and you've forgotten everything. Pick the book you just finished.</p>
  <div class="controls" role="group" aria-label="Filter by world">${wChips(recapW,"rw")}</div>
- <div class="rc-chips">${rows}</div>
+ <div class="rc-pick"><label for="rsel">Choose a book</label>
+  <button type="button" class="buybtn ghost rc-nav" data-rb="${prev?prev.c:""}" ${prev?"":"disabled"} aria-label="${prev?"Previous: "+esc(prev.title):"No earlier book"}">←</button>
+  <select id="rsel">${opts}</select>
+  <button type="button" class="buybtn ghost rc-nav" data-rb="${next?next.c:""}" ${next?"":"disabled"} aria-label="${next?"Next: "+esc(next.title):"No later book"}">→</button></div>
  ${hid&&!SPK.has(key)?`<div class="sp-note" data-sp-for="${key}"><span>This recap spoils <b>all of ${esc(b.title)}</b>, which you haven't finished.</span><button class="chip" type="button" data-reveal="${key}">Show it anyway</button></div>`:""}
- <article class="card recap" style="border-top:4px solid ${SERCOL[b.s]}">${sp(hid,key,body,"div")}</article>
- <p class="links">${idx>0?`<button class="lnk" data-rb="${BOOKLIST[idx-1].c}">← ${esc(BOOKLIST[idx-1].title)}</button>`:""}${idx<BOOKLIST.length-1?` &nbsp; <button class="lnk" data-rb="${BOOKLIST[idx+1].c}">${esc(BOOKLIST[idx+1].title)} →</button>`:""} · <a class="lnk" href="${affUrl(b.title)}" target="_blank" rel="${affRel}">Buy ${esc(b.title)}</a></p>`;
- v.querySelectorAll("[data-rb]").forEach(x=>x.addEventListener("click",()=>{recapBook=x.dataset.rb;if(recapW!=="all"&&BK[recapBook].s!==recapW)recapW="all";renderRecaps();window.scrollTo({top:0})}));
+ <article class="card recap" style="border-top:4px solid ${SERCOL[b.s]}">${head}${sp(hid,key,body,"div")}</article>
+ <p class="links">${prev?`<button class="lnk" data-rb="${prev.c}">← ${esc(prev.title)}</button>`:""}${next?` &nbsp; <button class="lnk" data-rb="${next.c}">${esc(next.title)} →</button>`:""} · <a class="lnk" href="${affUrl(b.title)}" target="_blank" rel="${affRel}">Buy ${esc(b.title)}</a></p>`;
+ const pick=c=>{if(!c)return;recapBook=c;if(recapW!=="all"&&BK[c].s!==recapW)recapW="all";renderRecaps();window.scrollTo({top:0})};
+ $("#rsel").addEventListener("change",e=>pick(e.target.value));
+ v.querySelectorAll("[data-rb]").forEach(x=>x.addEventListener("click",()=>pick(x.dataset.rb)));
  v.querySelectorAll("[data-rw]").forEach(x=>x.addEventListener("click",()=>{recapW=x.dataset.rw;if(recapW!=="all"&&BK[recapBook].s!==recapW)recapBook=BOOKLIST.find(y=>y.s===recapW).c;renderRecaps()}));
+ v.querySelectorAll("[data-goplace]").forEach(x=>x.addEventListener("click",()=>go("place:"+x.dataset.goplace)));
+ v.querySelectorAll(".rc-where [data-pl]").forEach(n=>n.addEventListener("click",()=>go("place:"+n.dataset.pl)));
+ /* on narrow screens the map scrolls sideways: start it centred on this book's places */
+ centreMap(v.querySelector(".rc-where .imap"),places);
 }
 
 /* ============ FAMILY TREE ============ */
@@ -1505,6 +1853,7 @@ const INDEX=[
  ...CHARS.map(c=>({f:c.b,k:"Character",t:c.name,s:`${WORLDNAME(c.w)} · ${c.aka}`,hay:[c.name,c.aka,c.job,c.feat,WORLDNAME(c.w)].join(" "),go:"char:"+c.id})),
  ...WORLDS.map(t=>({f:"",k:"World",t:t.name,s:t.hub,hay:[t.name,t.hub,t.d].join(" "),go:"world:"+t.id})),
  ...ALLREALMS.map(ct=>({f:ct.b,k:realmWorld(ct.id)==="acotar"?"Court":"Realm",t:ct.name,s:ct.kind+" · "+WORLDNAME(realmWorld(ct.id)),hay:[ct.name,ct.kind,ct.seat,ct.feat,ct.pos.map(p=>p[0]+" "+(C[p[1]]?.name||OFF[p[1]]?.[0]||"")).join(" ")].join(" "),go:"court:"+ct.id})),
+ ...MAPPLACES.map(p=>({f:p.b,k:"Map",t:p.name,s:WORLDNAME(p.w)+" · map",hay:[p.name,p.d,WORLDNAME(p.w),"map"].join(" "),go:"place:"+p.id})),
  ...WORLDS.flatMap(t=>t.places.map(([n,d,b])=>({f:b,k:"Place",t:n,s:t.name,hay:[n,d,t.name].join(" "),go:"world:"+t.id}))),
  ...TIMELINE.map((x,i)=>({f:x[5]||"",hg:x[5]?"":x[4],k:"Timeline",t:x[2],s:x[1],hay:x.slice(1,4).join(" "),go:"world:tl-"+i})),
  ...XOVER.map((x,i)=>({f:"",hg:x.g,k:"Crossover",t:x.t,s:STLBL[x.st][0],hay:[x.t,x.d,"crossover",WORLDNAME(x.a),WORLDNAME(x.b)].join(" "),go:"xo:xo-"+i}))
