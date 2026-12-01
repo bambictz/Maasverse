@@ -1784,7 +1784,7 @@ function renderWorld(){
  const eras=ERAS.filter(e=>inW(e.w)).map((e,i)=>`<div class="era" style="border-left-color:${SERCOL[e.w]}"><div class="when">${sw(e.w)}${esc(e.when)}</div><h3>${esc(e.t)}</h3>${sp(hideG(e.g),"era-"+i,`<p style="margin:2px 0 0;color:var(--muted)">${esc(e.d)}</p>`,"div")}</div>`).join("");
  const tl=TIMELINE.map((x,i)=>[x,i]).filter(([x])=>inW(x[0])).map(([[w,when,t,d,g,bk],i])=>{const hid=bk?hideStart(bk):hideG(g);const yr=bk?` <span class="pill p-dead" style="margin-left:4px">Read ${ord(BIDX[bk]+1)} · ${BK[bk].year}</span>`:"";return`<li id="tl-${i}" class="${bk?"bk":""}" style="--wc:${SERCOL[w]}"><div class="when">${sw(w)}${esc(when)}</div>${sp(hid,"tl-"+i,`<b>${bk?`<button class="lnk" data-go="book:${bk}" style="font-weight:700;text-decoration:none">${esc(t)}</button>`:esc(t)}${yr}</b><p>${esc(d)}</p>`,"div")}</li>`}).join("");
  const coming=COMING.filter(([w])=>inW(w)).map(([w,when,t,d])=>`<li class="bk" style="--wc:${SERCOL[w]};opacity:.8"><div class="when">${sw(w)}${esc(when)}</div><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join("");
- const jumps=(T?[["eras-h","Eras"],["tl-h","Timeline"],coming&&["soon-h","Still to come"]]:[!one&&worldW!=="x"&&["atlas-h","Atlas"],one&&["realms-h",REALMHEAD[one][0]],["map-h","Map"],!one&&worldW!=="x"&&["worlds-h","The three worlds"]]).filter(Boolean).map(([id,l])=>`<button class="lnk" data-jump="${id}">${esc(l)}</button>`).join(" · ");
+ const jumps=(T?[["eras-h","Eras"],["tl-h","Timeline"],coming&&["soon-h","Still to come"]]:[!one&&worldW!=="x"&&["atlas-h","Atlas"],!one&&worldW!=="x"&&["worlds-h","The three worlds"],one&&["realms-h",REALMHEAD[one][0]],["map-h","Map"]]).filter(Boolean).map(([id,l])=>`<button class="lnk" data-jump="${id}">${esc(l)}</button>`).join(" · ");
  let top;
  if(one){
   top=`<p class="links" style="margin:0 0 10px"><button class="lnk" data-ww="all">← All three worlds</button></p>
@@ -1796,7 +1796,7 @@ function renderWorld(){
   <div id="klist"></div>
   <h3 class="sec-h" id="map-h">Explore ${esc(W1.name)}</h3>${mapBlock(one)}`;
  } else {
-  top=`<h3 class="sec-h" id="atlas-h" style="margin-top:0">The Maasverse atlas</h3>${atlasFig("all")}<h3 class="sec-h" id="map-h">Explore the map</h3>${mapBlock(null)}<h3 class="sec-h" id="worlds-h">The three worlds</h3><p class="lede">Open a world to see its ${"kingdoms, courts and cities"}, who rules them, and how the war reaches each one.</p><div class="grid wide">${WORLDS.map(t=>worldCard(t,false)).join("")}</div>`;
+  top=`<h3 class="sec-h" id="atlas-h" style="margin-top:0">The Maasverse atlas</h3>${atlasFig("all")}<h3 class="sec-h" id="worlds-h">The three worlds</h3><p class="lede">Open a world to see its ${"kingdoms, courts and cities"}, who rules them, and how the war reaches each one.</p><div class="grid wide">${WORLDS.map(t=>worldCard(t,false)).join("")}</div><h3 class="sec-h" id="map-h">Explore the map</h3>${mapBlock(null)}`;
  }
  v.innerHTML=`<p class="eyebrow">Where and when</p><h2>${one?esc(W1.name):"Worlds &amp; Timeline"}</h2>
  <p class="lede">${one?`The world of ${esc(W1.hub)}: its ${esc(REALMHEAD[one][0].split(" of ")[0].toLowerCase())}, its eras and its timeline.`:"The three worlds, the great eras of each world's history, and one timeline that braids all three series together in story order."}</p>
