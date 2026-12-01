@@ -153,6 +153,8 @@ a.lnk,button.lnk{color:var(--accent);background:none;border:0;padding:0;font:inh
 .order button.lnk{text-decoration:none;color:var(--fg);text-align:left}
 .poster{margin:4px 14px 14px;display:grid;gap:6px}
 .orderbox .seg{margin:2px 14px 10px}
+.sharebtn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;margin:2px 0 6px;border:1px solid var(--accent);border-radius:999px;background:var(--accent);color:var(--accent-ink,#fff);font:inherit;font-weight:600;font-size:.9rem;cursor:pointer}
+.sharebtn svg{width:16px;height:16px}.share-st{margin-left:8px;font-size:.85rem;color:var(--muted)}
 .order-src{margin:0 14px 14px;padding:12px 14px;border:1px dashed var(--line);border-radius:var(--r);font-size:.9rem;color:var(--muted)}
 .order-src p{margin:0 0 6px}.order-src ul{margin:0;padding-left:18px}.order-src li{margin:3px 0}.order-src b{color:var(--fg)}
 .poster>a{display:block;width:100%;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#120f28}
@@ -402,6 +404,7 @@ footer.site h2{font-size:1.5rem}
 footer.site .buybtn{min-height:36px;padding:6px 12px;font-size:.88rem}
 footer.site .buybtn svg{width:16px;height:16px}
 .foot-actions,.socials{gap:8px}
+.foot-cta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tipbox{padding:12px 16px}.tipbox p{font-size:.92rem}
 .fine{margin:0;color:var(--muted);font-size:.88rem;max-width:80ch}
 .fine a{color:var(--accent)}
@@ -485,7 +488,7 @@ footer.site .buybtn svg{width:16px;height:16px}
       <h2>Read the books</h2>
       <p class="fine" style="margin-top:4px">17 books across three series, in reading order, each with a link to buy, plus the three still to come.</p>
     </div>
-    <div><button type="button" class="buybtn ghost" id="readbooks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Go to the Book Guide</button></div>
+    <div class="foot-cta"><button type="button" class="buybtn ghost" id="readbooks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Go to the Book Guide</button><button type="button" class="buybtn ghost" id="shareguide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>Share the guide</button><span class="share-st" id="shareguide-st" role="status"></span></div>
     <div class="foot-actions">
       <div class="socials"><a class="social" href="https://www.instagram.com/readers.atlas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>@readers.atlas</a>
       <a class="social" href="https://www.tiktok.com/@readers.atlas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.8 2.3 4.6 5 5"/></svg>TikTok</a></div>
@@ -1538,6 +1541,11 @@ const affUrl=title=>"https://www.amazon.com.au/s?k="+encodeURIComponent("Sarah J
 const affRel="noopener"+(AMAZON_TAG?" sponsored":"");
 const CART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
 document.getElementById("readbooks").addEventListener("click",()=>{show("books");gq.blur()});
+ document.getElementById("shareguide").addEventListener("click",async()=>{const st=document.getElementById("shareguide-st");
+  const url=/readersatlas\.com/.test(location.host)?location.origin+location.pathname:"https://readersatlas.com/Maasverse/";
+  const title="The Maasverse: a spoiler-safe Sarah J. Maas guide",text="Throne of Glass, ACOTAR and Crescent City in one free, spoiler-safe guide: books, characters, maps, recaps and every crossover.";
+  try{if(navigator.share){await navigator.share({title,text,url});return}await navigator.clipboard.writeText(url);st.textContent="Link copied."}
+  catch(e){if(e&&e.name==="AbortError")return;try{await navigator.clipboard.writeText(url);st.textContent="Link copied."}catch(_){st.textContent=url}}});
 
 /* ============ TABS ============ */
 const TABS=[["books","Book Guide"],["characters","Characters"],["world","Worlds & Timeline"],["recaps","Recaps"],["family","Family Tree"],["map","Connections"]];
@@ -1598,7 +1606,7 @@ const SRC_MAAS="https://sarahjmaas.com/reading-guide/",SRC_BLOOMS="https://www.b
 const posterHTML=()=>{const all=bookSer==="all",nm2=all?"Maasverse":esc(SERIES[bookSer].name),ml=posterMode==="pub"?"publication":"timeline";
  return `<div class="seg" role="tablist" aria-label="Choose a reading order">${[["pub","Publication order"],["story","Timeline order"]].map(([k,l])=>`<button role="tab" aria-selected="${posterMode===k}" data-pm="${k}">${l}</button>`).join("")}</div>
  <figure class="poster" id="poster">${all?`<a href="${POSTERPNG[posterMode]}" target="_blank" rel="noopener" aria-label="Open the ${ml} order poster full size">`:""}<canvas id="poster-cv" aria-label="${nm2} ${ml} order poster with book covers"></canvas>${all?"</a>":""}
- <figcaption>${all?`Tap the poster to open it full size. <a class="lnk" href="${POSTERPNG.pub}" download>Download publication order</a> · <a class="lnk" href="${POSTERPNG.story}" download>Download timeline order</a> · <a class="lnk" href="reading-order.html${posterMode==="story"?"?order=timeline":""}" target="_blank" rel="noopener">Poster page</a>`:`<button type="button" class="lnk" id="poster-dl">Download this poster</button>`}</figcaption></figure>
+  <figcaption><button type="button" class="sharebtn" id="poster-share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>Share this poster</button><span class="share-st" role="status"></span><br>${all?`Tap the poster to open it full size. <a class="lnk" href="${POSTERPNG.pub}" download>Download publication order</a> · <a class="lnk" href="${POSTERPNG.story}" download>Download timeline order</a> · <a class="lnk" href="reading-order.html${posterMode==="story"?"?order=timeline":""}" target="_blank" rel="noopener">Poster page</a>`:`<button type="button" class="lnk" id="poster-dl">Download this poster</button>`}</figcaption></figure>
  <div class="order-src"><p><b>Where these orders come from.</b> Sarah J. Maas's <a class="lnk" href="${SRC_MAAS}" target="_blank" rel="noopener">official reading guide</a> lists each series in publication order and says you can start with the first book in any of the three. <a class="lnk" href="${SRC_BLOOMS}" target="_blank" rel="noopener">Bloomsbury's series reading order</a> adds one cross-series tip: Crescent City is more rewarding if you read A Court of Thorns and Roses first.</p>
  <ul><li><b>Publication order</b> interleaves all three series by release date, so every crossover lands the way Maas wrote it.</li>
  <li><b>Timeline order</b> is the story as it happens. In Throne of Glass, The Assassin's Blade comes first and Tower of Dawn runs alongside Empire of Storms. Across the worlds it's a fan alignment based on the crossovers, because each world keeps its own calendar.</li>
@@ -1653,6 +1661,14 @@ function buildPoster(){const cv=document.getElementById("poster-cv");if(!cv||cv.
  const redraw=()=>{if(document.getElementById("poster-cv")===cv)drawPoster(cv,sel,imgs,mode)};redraw();
  [...BOOKLIST.filter(b=>sel==="all"||b.s===sel),...UPCOMING.filter(u=>(sel==="all"||u.s===sel)&&LOCALCOV.has(u.c))].forEach(b=>posterImg(b).then(img=>{if(img){imgs[b.c]=img;redraw()}}));
  if(document.fonts)document.fonts.ready.then(redraw);
+ const sh=document.getElementById("poster-share");if(sh)sh.onclick=async()=>{const st=sh.nextElementSibling,u=new URL("reading-order.html",location.href);if(mode==="story")u.searchParams.set("order","timeline");if(sel!=="all")u.searchParams.set("series",sel);
+  const url=/readersatlas\.com/.test(location.host)||location.protocol==="file:"?u.toString():"https://readersatlas.com/Maasverse/"+u.pathname.split("/").pop()+u.search;
+  const nm=sel==="all"?"Maasverse":SERIES[sel].name,title=`${nm} reading order`,text=`The ${nm} ${mode==="pub"?"publication":"timeline"} order, with every cover. Free from The Reader's Atlas.`;
+  try{const bl=await new Promise(r=>{try{cv.toBlob(r,"image/png")}catch(e){r(null)}});const file=bl&&new File([bl],`maasverse-${mode==="pub"?"publication":"timeline"}-order.png`,{type:"image/png"});
+   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title,text:`${text} ${url}`});return}
+   if(navigator.share){await navigator.share({title,text,url});return}
+   await navigator.clipboard.writeText(url);st.textContent="Link copied."}
+  catch(e){if(e&&e.name==="AbortError")return;try{await navigator.clipboard.writeText(url);st.textContent="Link copied."}catch(_){st.textContent=url}}};
  const dl=document.getElementById("poster-dl");if(dl)dl.onclick=()=>{try{cv.toBlob(bl=>{if(!bl)return;const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=`${SERIES[sel].name.toLowerCase().replace(/[^a-z]+/g,"-")}-${mode==="pub"?"publication":"timeline"}-order.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},"image/png")}catch(e){window.open(POSTERPNG[mode],"_blank")}}}
 function bindPosterSeg(root){root.querySelectorAll("[data-pm]").forEach(b=>b.addEventListener("click",()=>{if(posterMode===b.dataset.pm)return;posterMode=b.dataset.pm;store.set("maasPosterMode",posterMode);
  const box=document.getElementById("orderbox");if(!box)return;const keep=box.querySelector("summary");box.innerHTML="";box.appendChild(keep);box.insertAdjacentHTML("beforeend",posterHTML());bindPosterSeg(box);buildPoster()}))}

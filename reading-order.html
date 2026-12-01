@@ -26,6 +26,7 @@ p.lede{color:var(--muted);margin:6px 0 16px;max-width:65ch}
 .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn{font:inherit;font-weight:600;padding:10px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer;min-height:44px}
 .btn[disabled]{opacity:.5;cursor:wait}
+.btn.ghost{background:var(--surface);color:var(--accent)}
 .sp{flex:1}
 .status{font-size:.9rem;color:var(--muted);min-height:1.4em;margin:0 0 10px}
 .stage{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px}
@@ -68,6 +69,7 @@ canvas{display:block;width:100%;height:auto;border-radius:6px}
     <button class="chip" data-s="acotar">ACOTAR</button>
     <button class="chip" data-s="cc">Crescent City</button>
     <span class="sp"></span>
+    <button class="btn ghost" id="share" disabled>Share</button>
     <button class="btn" id="dl" disabled>Download PNG</button>
   </div>
   <p class="status" id="status" role="status">Loading covers…</p>
@@ -112,7 +114,7 @@ async function loadCovers(){
  await Promise.all(codes.map(async c=>{covers[c]=await loadImg(`images/covers/${c}.jpg`);done++;st.textContent=`Loading covers… ${done} of ${codes.length}`;draw()}));
  const miss=BOOKS.filter(b=>!covers[b.c]).map(b=>b.t);
  st.textContent=miss.length?`Ready. ${miss.length} cover${miss.length>1?"s":""} not found, shown as a coloured spine: ${miss.join(", ")}.`:"Ready. All covers loaded.";
- document.getElementById("dl").disabled=false;
+ document.getElementById("dl").disabled=false;document.getElementById("share").disabled=false;
 }
 
 /* ---- drawing ---- */
@@ -173,6 +175,18 @@ function draw(){
 }
 document.querySelectorAll("[data-o]").forEach(b=>b.addEventListener("click",()=>{order=b.dataset.o;document.querySelectorAll("[data-o]").forEach(x=>x.setAttribute("aria-selected",x===b));draw()}));
 const q=new URLSearchParams(location.search);if(q.get("order")==="timeline"){order="story";document.querySelectorAll("[data-o]").forEach(x=>x.setAttribute("aria-selected",x.dataset.o==="story"))}
+if(SER[q.get("series")]){sel=q.get("series");document.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.s===sel))}
+/* Share: the poster image itself where the phone allows it (Instagram, Messages…), otherwise the link, otherwise copy the link. */
+document.getElementById("share").addEventListener("click",async()=>{const st=document.getElementById("status");
+ const u=new URL(location.origin+location.pathname);if(order==="story")u.searchParams.set("order","timeline");if(sel!=="all")u.searchParams.set("series",sel);const url=u.toString();
+ const nm=sel==="all"?"Maasverse":SER[sel].name,title=`${nm} reading order`,text=`The ${nm} ${order==="pub"?"publication":"timeline"} order, with every cover. Free from The Reader's Atlas.`;
+ try{
+  const bl=await new Promise(r=>{try{cv.toBlob(r,"image/png")}catch(e){r(null)}});
+  const file=bl&&new File([bl],`maasverse-${order==="pub"?"publication":"timeline"}-order${sel==="all"?"":"-"+sel}.png`,{type:"image/png"});
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title,text:`${text} ${url}`});st.textContent="Shared.";return}
+  if(navigator.share){await navigator.share({title,text,url});st.textContent="Shared.";return}
+  await navigator.clipboard.writeText(url);st.textContent="Link copied. Paste it anywhere to share.";
+ }catch(e){if(e&&e.name==="AbortError")return;try{await navigator.clipboard.writeText(url);st.textContent="Link copied. Paste it anywhere to share."}catch(_){st.textContent="Copy this link to share: "+url}}});
 document.querySelectorAll("[data-s]").forEach(b=>b.addEventListener("click",()=>{sel=b.dataset.s;document.querySelectorAll("[data-s]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()}));
 document.getElementById("dl").addEventListener("click",()=>{const st=document.getElementById("status");
  try{cv.toBlob(bl=>{if(!bl){st.textContent="Couldn't create the PNG. Right-click (or long-press) the poster and save the image instead.";return}
