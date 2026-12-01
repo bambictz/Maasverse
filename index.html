@@ -914,7 +914,7 @@ const FAMX={
 const WORLDS=[
  {id:"world-tog",s:"tog",b:"TOG",name:"Erilea",hub:"Throne of Glass",
   d:"A high-fantasy continent where magic vanished ten years ago, under the iron rule of the Kingdom of Adarlan. The Fae live across the sea in Wendlyn, the witch clans in the west, and an empire of healers and horselords lies to the south.",
-  places:[["Rifthold","Adarlan's capital and home of the glass castle.","TOG"],["Endovier","The salt mines and death camp where Celaena is held.","TOG"],["Terrasen & Orynth","The fallen northern kingdom of the Galathynius line.","TOG"],["Wendlyn & Doranelle","Across the sea. Doranelle is the Fae city ruled by Maeve.","HOF"],["Mistward","The fortress where Rowan trains Celaena.","HOF"],["Morath","Duke Perrington's fortress, where the witches gather.","HOF"],["Eyllwe","The southern kingdom of Princess Nehemia.","TOG"],["Antica & the Torre Cesme","Capital of the southern continent, home of the great healers.","TOD"],["The Ferian Gap & White Fangs","Mountains where the Ironteeth train their wyverns.","HOF"]],
+  places:[["Rifthold","Adarlan's capital on the east coast, home of the glass castle.","TOG"],["Endovier","The salt mines and death camp where Celaena is held.","TOG"],["Terrasen & Orynth","The fallen northern kingdom of the Galathynius line.","TOG"],["Wendlyn & Doranelle","Across the sea. Doranelle is the Fae city ruled by Maeve.","HOF"],["Mistward","The fortress where Rowan trains Celaena.","HOF"],["Morath","Duke Perrington's fortress, where the witches gather.","HOF"],["Eyllwe","The southern kingdom of Princess Nehemia.","TOG"],["Antica & the Torre Cesme","Capital of the southern continent, home of the great healers.","TOD"],["The Ferian Gap & White Fangs","Mountains where the Ironteeth train their wyverns.","HOF"]],
   kv:[["Magic","Elemental gifts, Wyrdmarks, witch power",""],["Doorways","Wyrdgates, opened by the three Wyrdkeys","COM"],["Big bad","The Valg","HOF"]]},
  {id:"world-acotar",s:"acotar",b:"ACOTAR",name:"Prythian",hub:"A Court of Thorns and Roses",
   d:"A faerie land of seven courts, sealed off from the human lands to the south by a wall. Beyond Prythian lies the island of Hybern and the wider continent of Fae and human kingdoms.",
@@ -1118,13 +1118,13 @@ const COMING=[["acotar","12 January 2027","A Court of Forgotten Melody","ACOTAR 
    multiverse; dashed arcs are the crossings between them. Pins stay as "?" until the reader starts that book.
    Places: id, world, name, first book, x, y on a 900×770 board, label dx, dy, anchor, premise-safe description. */
 const MAPPLACES=[
- ["pl-orynth","tog","Orynth","TOG",255,140,12,2,"start","Capital of the fallen kingdom of Terrasen, below the Staghorn Mountains."],
- ["pl-ferian","tog","Ferian Gap","HOF",158,192,-12,2,"end","A pass in the White Fangs where the Ironteeth witches train."],
- ["pl-rifthold","tog","Rifthold","TOG",245,252,12,4,"start","Adarlan's capital and home of the glass castle."],
- ["pl-morath","tog","Morath","HOF",186,318,-12,4,"end","Duke Perrington's dark fortress in the south of Adarlan."],
- ["pl-endovier","tog","Endovier","TOG",306,326,12,4,"start","The salt mines where Throne of Glass begins."],
- ["pl-doranelle","tog","Doranelle","HOF",72,252,0,18,"middle","The Fae city in the mountains of Wendlyn, across the sea."],
- ["pl-antica","tog","Antica","AB",238,438,12,4,"start","Capital of the southern continent and home of the Torre Cesme healers."],
+ ["pl-orynth","tog","Orynth","TOG",330,132,12,4,"start","Capital of the fallen northern kingdom of Terrasen."],
+ ["pl-ferian","tog","Ferian Gap","HOF",180,186,-14,4,"end","A pass in the White Fangs where the Ironteeth witches train."],
+ ["pl-rifthold","tog","Rifthold","TOG",376,210,-14,4,"end","Adarlan's capital on the east coast, home of the glass castle."],
+ ["pl-morath","tog","Morath","HOF",214,262,-14,4,"end","Duke Perrington's dark fortress in the mountains of southern Adarlan."],
+ ["pl-endovier","tog","Endovier","TOG",304,334,12,4,"start","The salt mines in the south, where Throne of Glass begins."],
+ ["pl-doranelle","tog","Doranelle","HOF",432,232,0,-30,"middle","The Fae city in the mountains of Wendlyn, across the Great Ocean to the east."],
+ ["pl-antica","tog","Antica","AB",252,444,-14,4,"end","Capital of the southern continent and home of the Torre Cesme healers."],
  ["pl-velaris","acotar","Velaris","ACOMAF",584,157,-12,4,"end","The hidden City of Starlight in the Night Court."],
  ["pl-prison","acotar","The Prison","ACOMAF",591,112,-12,4,"end","An island fortress for the oldest, deadliest beings."],
  ["pl-hybern","acotar","Hybern","ACOMAF",582,267,-12,4,"end","The island kingdom across the sea to the west."],
@@ -1152,11 +1152,12 @@ function illustratedMap(opts={}){
  const tr=(x,y,h)=>`<use href="#${U}tr" x="${(x-h*.35).toFixed(1)}" y="${(y-h).toFixed(1)}" width="${(h*.7).toFixed(1)}" height="${h}"/>`;
  let stars="";for(let i=0;i<220;i++){const x=rnd()*900,y=rnd()*770,r=rnd()*1.3+.3;stars+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${(.25+rnd()*.6).toFixed(2)}"/>`}
  // Erilea decor
- let eM="";for(let i=0;i<9;i++)eM+=pk(206+i*14+(rnd()-.5)*6,118+(rnd()-.5)*6,18+rnd()*8);
- for(let i=0;i<7;i++)eM+=pk(146+(rnd()-.5)*8,150+i*12,16+rnd()*7);
- for(let i=0;i<5;i++)eM+=pk(168+i*11,300+(rnd()-.5)*5,14+rnd()*6);
- for(let i=0;i<4;i++)eM+=pk(62+(rnd()-.5)*8,236+i*9,12+rnd()*5);
- let eT="";[[292,168,14],[318,198,8],[205,215,8],[330,270,7],[210,362,6]].forEach(([cx,cy,n])=>{for(let i=0;i<n;i++)eT+=tr(cx+(rnd()-.5)*44,cy+(rnd()-.5)*24,9+rnd()*5)});
+ // Erilea: Staghorns in Terrasen, the White Fangs down the west, the Ruhnn range by Adarlan, mountains round Morath
+ let eM="";for(let i=0;i<8;i++)eM+=pk(268+i*13+(rnd()-.5)*6,96+(rnd()-.5)*6,16+rnd()*7);
+ for(let i=0;i<10;i++)eM+=pk(178+(rnd()-.5)*10,112+i*14,15+rnd()*7);
+ for(let i=0;i<5;i++)eM+=pk(198+i*12,262+(rnd()-.5)*5,13+rnd()*6);
+ for(let i=0;i<4;i++)eM+=pk(112+i*10,98+(rnd()-.5)*5,12+rnd()*5);
+ let eT="";[[318,142,14],[340,250,6],[296,318,5],[262,290,5]].forEach(([cx,cy,n])=>{for(let i=0;i<n;i++)eT+=tr(cx+(rnd()-.5)*40,cy+(rnd()-.5)*22,9+rnd()*5)});
  // Prythian decor
  let pS="";for(let i=0;i<22;i++)pS+=`<circle cx="${(600+rnd()*140).toFixed(1)}" cy="${(104+rnd()*58).toFixed(1)}" r="${(rnd()*1.3+.4).toFixed(2)}" fill="#fff" opacity=".85"/>`;
  let pM="";for(let i=0;i<6;i++)pM+=pk(650+i*12+(rnd()-.5)*4,100+(rnd()-.5)*4,14+rnd()*5);
@@ -1189,16 +1190,30 @@ function illustratedMap(opts={}){
  <circle cx="680" cy="250" r="208" fill="none" stroke="${MAPCOL.acotar}" stroke-opacity=".4" stroke-width="10"/>
  <circle cx="455" cy="585" r="173" fill="none" stroke="${MAPCOL.cc}" stroke-opacity=".4" stroke-width="10"/>
  <g clip-path="url(#${U}cE)"><circle cx="230" cy="255" r="205" fill="url(#${U}seaE)"/><rect x="20" y="40" width="420" height="430" fill="url(#${U}wv)"/>
-  <path d="M120 120 L170 95 L240 88 L300 100 L345 130 L360 175 L350 220 L372 260 L355 300 L330 340 L300 372 L255 390 L210 380 L175 352 L150 315 L130 280 L140 240 L118 205 L128 165 Z" fill="#e8dfc2" stroke="#8a7f5e" stroke-width="1.5"/>
-  <path d="M42 230 L70 206 L96 228 L92 276 L70 300 L44 286 L36 256 Z" fill="#e3dcc0" stroke="#8a7f5e" stroke-width="1.5"/>
-  <path d="M110 428 L190 412 L272 416 L346 428 L370 480 L90 480 Z" fill="#ecd7a6" stroke="#8a7f5e" stroke-width="1.5"/>
-  <path d="M245 252 C270 270 300 268 330 250 S360 230 372 228" stroke="#7fb1cc" stroke-width="2.5" fill="none"/>
+  <path d="M58 118 L110 84 L170 74 L222 80 L262 66 L318 70 L362 84 L392 112 L398 152 L384 186 L396 222 L380 250 L384 290 L362 318 L376 352 L356 392 L318 412 L276 404 L252 378 L236 344 L214 330 L196 304 L172 292 L150 268 L118 252 L84 240 L60 214 L46 176 L44 140 Z" fill="#e8dfc2" stroke="#8a7f5e" stroke-width="1.5"/>
+  <path d="M58 118 L110 84 L170 74 L176 104 L150 128 L104 136 L62 150 L46 140 Z" fill="#f4f1ea" opacity=".9"/>
+  <path d="M60 222 L96 242 L130 252 L150 272 L170 316 L162 356 L134 384 L96 388 L66 366 L50 322 L48 270 Z" fill="#dcb488" stroke="#8a7f5e" stroke-width="1.5"/>
+  <path d="M236 344 L276 348 L318 352 L356 360 L362 318 L384 290" fill="none" stroke="#8a7f5e" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>
+  <path d="M196 304 L238 300 L290 280 L340 270 L384 290" fill="none" stroke="#8a7f5e" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>
+  <path d="M176 104 L232 150 L262 168 L314 176 L384 186" fill="none" stroke="#8a7f5e" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>
+  <path d="M424 196 L448 188 L452 268 L428 274 L416 236 Z" fill="#e3dcc0" stroke="#8a7f5e" stroke-width="1.5"/>
+  <path d="M150 440 L240 428 L330 432 L360 470 L130 470 Z" fill="#ecd7a6" stroke="#8a7f5e" stroke-width="1.5"/>
+  <circle cx="372" cy="404" r="4" fill="#d9cfa9" stroke="#8a7f5e"/><circle cx="384" cy="396" r="3" fill="#d9cfa9" stroke="#8a7f5e"/><circle cx="378" cy="384" r="3" fill="#d9cfa9" stroke="#8a7f5e"/>
+  <path d="M372 214 C340 222 300 222 262 214 S220 196 200 190" stroke="#7fb1cc" stroke-width="2.5" fill="none"/>
   ${eT}${eM}
-  <g transform="translate(238 236)"><path d="M0 16 L3 2 L6 16 M7 16 L11 -4 L15 16 M16 16 L19 4 L22 16" fill="#cfe9f5" stroke="#5f8fa8" stroke-width="1"/></g>
-  <g transform="translate(178 304)"><path d="M0 14 L0 2 L4 -2 L8 2 L8 14 Z M10 14 L10 -2 L14 -6 L18 -2 L18 14 Z" fill="#3b3346"/></g>
-  <g transform="translate(298 312)"><path d="M0 12 L8 2 L16 12 Z" fill="#fff" stroke="#9a9384"/><path d="M5 12 L8 7 L11 12" fill="#9a9384"/></g>
-  <g transform="translate(226 426)"><path d="M0 12 A6 6 0 0 1 12 12 Z M14 12 A8 8 0 0 1 30 12 Z" fill="#d9b067"/><rect x="0" y="12" width="30" height="3" fill="#b88a4a"/></g>
-  <text class="reg-t" x="222" y="170" text-anchor="middle">TERRASEN</text><text class="reg-t" x="270" y="292" text-anchor="middle">ADARLAN</text>${hideStart("HOF")?"":`<text class="reg-t" x="74" y="318" text-anchor="middle">WENDLYN</text>`}
+  <g transform="translate(364 202)"><path d="M0 16 L3 2 L6 16 M7 16 L11 -4 L15 16 M16 16 L19 4 L22 16" fill="#cfe9f5" stroke="#5f8fa8" stroke-width="1"/></g>
+  <g transform="translate(206 262)"><path d="M0 14 L0 2 L4 -2 L8 2 L8 14 Z M10 14 L10 -2 L14 -6 L18 -2 L18 14 Z" fill="#3b3346"/></g>
+  <g transform="translate(296 330)"><path d="M0 12 L8 2 L16 12 Z" fill="#fff" stroke="#9a9384"/><path d="M5 12 L8 7 L11 12" fill="#9a9384"/></g>
+  <g transform="translate(240 434)"><path d="M0 12 A6 6 0 0 1 12 12 Z M14 12 A8 8 0 0 1 30 12 Z" fill="#d9b067"/><rect x="0" y="12" width="30" height="3" fill="#b88a4a"/></g>
+  <text class="reg-t" x="132" y="124" text-anchor="middle">FROZEN WASTES</text>
+  <text class="reg-t" x="320" y="122" text-anchor="middle">TERRASEN</text>
+  <text class="reg-t" x="118" y="200" text-anchor="middle">WESTERN WASTES</text>
+  <text class="reg-t" x="312" y="196" text-anchor="middle">ADARLAN</text>
+  <text class="reg-t" x="232" y="318" text-anchor="middle">MELISANDE</text>
+  <text class="reg-t" x="338" y="300" text-anchor="middle">FENHARROW</text>
+  <text class="reg-t" x="312" y="386" text-anchor="middle">EYLLWE</text>
+  <text class="reg-t" x="108" y="326" text-anchor="middle" transform="rotate(-50 108 326)">DESERTED LAND</text>
+  <text class="reg-t" x="196" y="370" text-anchor="middle" style="fill:#3f6a82">GULF OF ORO</text>
  </g>
  <g clip-path="url(#${U}cP)"><circle cx="680" cy="250" r="200" fill="url(#${U}seaP)"/><rect x="470" y="40" width="420" height="420" fill="url(#${U}wv)"/>
   <g transform="translate(554 58) scale(.6)">
